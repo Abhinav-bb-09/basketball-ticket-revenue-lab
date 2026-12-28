@@ -1,6 +1,6 @@
 # Business requirements and acceptance record
 
-Independent case study. Stakeholders and current processes are hypothetical. Results below are developer checks. Business user approval and native Tableau testing have not occurred.
+Independent case study. Stakeholders and current processes are hypothetical. Results below are developer checks. Business user approval is pending. The initial native Tableau view was checked in the web editor.
 
 | ID | Assumed stakeholder request | Functional requirement and acceptance test | Evidence | Result |
 |---|---|---|---|---|
@@ -12,6 +12,7 @@ Independent case study. Stakeholders and current processes are hypothetical. Res
 | BR6 | As the director I need a conservative option. | Choose hold at zero response. Respect sold-out, free, zero-capacity and refunded cases. Reject impossible break-even. | tests/test_lab.py and preview.py | Pass |
 | BR7 | As an analyst I need a traceable browser workflow. | Navigate from ranking to map, open an offer, inspect downside, switch games, test below-floor and reset. Check 390, 1024 and 1440 px. | preview.py and screenshots | Pass |
 | BR8 | As a BI developer I need consistent economics. | All 1,735,776 scenario CSV rows must match JavaScript action, volume, net cash, break-even and gain tests. | tests/check_grid.mjs | Pass |
+| BR9a | As a ticketing director I want to compare games in Tableau. | Check 672 imported rows, click Milwaukee and confirm Section 211 has 292 open seats, 5,015 game-wide open seats and 66.8% sell-through. Verify the profile lists the workbook. | Tableau web editor and public listing | Pass |
 | BR9 | As an end user I need the same numbers in Tableau. | Verify three native pages, filters, map selection and simulator, compare with expected totals and check publication. | dashboard/tableau/README.md | Pending |
 | BR10 | As a manager I need defensible conclusions. | Review assumptions, campaign costs, recovery rules and pilot guardrails with real decision makers before use. | docs/DECISION.md | Proposed only |
 

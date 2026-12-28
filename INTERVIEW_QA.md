@@ -37,4 +37,4 @@ Now set demand response to zero. The recommendation flips to hold. The model est
 - Developed a Python and DuckDB ticketing simulation using 82 Chicago home matchups and over one million synthetic ticket records. Reconciled 13,776 booking snapshots against the ticket ledger.
 - Compared two forecasting approaches across 28 held-out games and built an interactive pricing dashboard to assess break-even volume, downside risk and price-floor constraints across 24 seating sections.
 
-Describe this as an AI-assisted independent portfolio project. Do not claim a team engagement, actual revenue gains, business user sign-off, a Tableau release or a Power BI implementation. Be ready to demonstrate code and calculations yourself.
+Describe this as an AI-assisted independent portfolio project. Do not claim a team engagement, actual revenue gains, business user sign-off or a Power BI implementation. The Tableau Public overview is live. The full slider implementation is currently in the HTML dashboard. Be ready to demonstrate code and calculations yourself.

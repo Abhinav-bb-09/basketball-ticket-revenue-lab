@@ -2,7 +2,7 @@
 
 **Private review • December 27, 2026 • S271226-v1**
 
-[Development branch](https://github.com/Abhinav-bb-09/basketball-ticket-revenue-lab/tree/feature/ticketing-lab) · [Pull requests](https://github.com/Abhinav-bb-09/basketball-ticket-revenue-lab/pulls)
+[Development branch](https://github.com/Abhinav-bb-09/basketball-ticket-revenue-lab/tree/feature/ticketing-lab) · [PR #1](https://github.com/Abhinav-bb-09/basketball-ticket-revenue-lab/pull/1) · [Tableau Public](https://public.tableau.com/app/profile/abhinav.sharma2541/viz/GateSevenBasketballTicketRevenueLab/GateSevenTicketstrategy)
 
 ## Ready for review
 
@@ -13,9 +13,10 @@
 5. [Tableau kit](dashboard/tableau/README.md) generates four CSVs. The 1,735,776 action rows matched dashboard pricing logic.
 6. [Decision memo](docs/DECISION.md), [slide deck](docs/Ticketing_Case_Study.pdf), [acceptance record](docs/UAT.md), [metric register](METRICS.csv) and [interview notes](INTERVIEW_QA.md) accompany this build. Use the metrics and SQL for later questions. Refresh both after changing the simulation.
 
+7. Published the first native Tableau overview with the owner's approval. Confirmed its listing on abhinav.sharma2541 and loaded the visualization. It uses 672 section records. In the editor the March 1 game reconciled to 66.8% paid, 5,015 open, $1,077.1K booked and $28.7K modeled gain. Verified the January 26 selection also changed the header and the section table.
+
 ## Remaining work
 
-- Native Tableau authoring and verification require a compatible authoring environment. Local Hyper initialization failed under socket restrictions. The CSV route is tested. No Tableau workbook or public URL has been verified.
-- Proposed public title **Gate Seven | Basketball Ticket Revenue Lab**, under the owner's Tableau Public profile, URL pending. Review the native preview and public exposure of all four extracts including schedule keys, simulated operations, geometry and conditional projections. Confirm distribution terms and release approval before publication. Check signed-out links and cross-link after publication.
+- Extend native Tableau coverage to the arena and pricing model. The public overview uses section_replay only. Avoid linking a private repository from a public portfolio. Verify the public experience independently when possible.
 - The GitHub repository stays private pending review. No merge or public release. Keep credentials and generated databases out of version control.
 - Power BI coaching on UIUC Anywhere is deferred until the owner is ready. No Power BI claims. Business user sign-off, a live pilot and measured campaign response remain outside this simulation.

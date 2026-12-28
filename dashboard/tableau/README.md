@@ -1,6 +1,6 @@
 # Tableau authoring kit
 
-**Status** • Four CSV extracts tested. The Tableau workbook and Tableau Public link have not been created or verified. Use the offline HTML for the working reference. All commercial data are synthetic. No accounts, credentials or live connections are required for the extracts.
+**Status** • Four CSV extracts tested. The [live overview](https://public.tableau.com/app/profile/abhinav.sharma2541/viz/GateSevenBasketballTicketRevenueLab/GateSevenTicketstrategy) uses section_replay. The following plan covers the full three-view design. The HTML remains the complete working reference. All commercial data are synthetic. No accounts, credentials or live connections are required for the extracts.
 
 Run `python build.py`, then `python dashboard/tableau/extracts.py`. Open the resulting CSVs as **separate data sources** using the text file connector. They are also bundled in the delivery ZIP. No physical joins. Use Tableau Desktop with Public publishing support where available. The optional `--hyper` code needs the local Hyper service and has not been run successfully in this environment.
 
@@ -62,4 +62,4 @@ Use a 1280 × 920 desktop canvas, 32 px margins, 16 px gutters, a 64 px header a
 2. Select 211. Confirm 482 paid and 292 open. At 10 and 100, the recommendation must be Discount, $71.10, 25 extra orders required, 265 forecast and $1,991.16 base gain.
 3. Set response to zero and verify Hold. At markdown 20 the discount must show Below floor. Revert.
 4. Game 55, section 102 should hold. Verify the overview is unaffected by changes in the simulator. Check the three original browser screenshots against the Tableau layout.
-5. After authorization and account sign-in, publish only the reviewed public-safe workbook and confirm the public link opens while signed out. Cross-link GitHub and Tableau after verification. No workbook has yet been published.
+5. After authorization and account sign-in, publish only the reviewed public-safe workbook and confirm the public link opens while signed out. Cross-link GitHub and Tableau after verification. The first overview is already public. Keep the GitHub URL private until repository release.
