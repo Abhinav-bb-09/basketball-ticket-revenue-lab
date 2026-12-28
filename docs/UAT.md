@@ -1,6 +1,6 @@
 # Business requirements and acceptance record
 
-Independent case study. Stakeholders and current processes are hypothetical. Results below are developer checks. Business user approval is pending. The initial native Tableau view was checked in the web editor.
+Independent case study. Stakeholders and current processes are hypothetical. Results below are developer checks. Business user approval is pending. All three Tableau views were checked in the published workbook on December 28, 2026 while signed in.
 
 | ID | Assumed stakeholder request | Functional requirement and acceptance test | Evidence | Result |
 |---|---|---|---|---|
@@ -13,7 +13,9 @@ Independent case study. Stakeholders and current processes are hypothetical. Res
 | BR7 | As an analyst I need a traceable browser workflow. | Navigate from ranking to map, open an offer, inspect downside, switch games, test below-floor and reset. Check 390, 1024 and 1440 px. | preview.py and screenshots | Pass |
 | BR8 | As a BI developer I need consistent economics. | All 1,735,776 scenario CSV rows must match JavaScript action, volume, net cash, break-even and gain tests. | tests/check_grid.mjs | Pass |
 | BR9a | As a ticketing director I want to compare games in Tableau. | Check 672 imported rows, click Milwaukee and confirm Section 211 has 292 open seats, 5,015 game-wide open seats and 66.8% sell-through. Verify the profile lists the workbook. | Tableau web editor and public listing | Pass |
-| BR9 | As an end user I need the same numbers in Tableau. | Verify three native pages, filters, map selection and simulator, compare with expected totals and check publication. | dashboard/tableau/README.md | Pending |
+| BR9b | As a sales lead I need a consistent seating map. | Confirm 24 sections per matchup and a fixed 0–100% scale. Change from Milwaukee to Utah and back in the editor. Hover over Milwaukee 211 in the public viewer and check 62.3% sold and 292 open. | bowl.csv, editor and public viewer | Pass |
+| BR9c | As a manager I need a pricing comparison. | Check one winner for each of 16,800 scenarios. At 10% off, Milwaukee 211 switches from Hold to Promote to Discount at 0%, 50% and 100% response. The base discount gain is $1,991.16. | web.py and public pricing tab | Pass |
+| BR9d | As a director I need price limits enforced. | Milwaukee 211 at 20% off fails the floor in the editor. In the public viewer, Philadelphia 102 at 10% off and base response flags Below floor and selects Hold. Restore the default matchup and section. | Editor and public pricing tab | Pass |
 | BR10 | As a manager I need defensible conclusions. | Review assumptions, campaign costs, recovery rules and pilot guardrails with real decision makers before use. | docs/DECISION.md | Proposed only |
 
 ## Known limitations

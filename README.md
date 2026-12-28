@@ -2,7 +2,7 @@
 
 Seven days before tipoff, **which sections deserve a discount, which need outreach at full price, and which should hold?**
 
-[Live Tableau overview](https://public.tableau.com/app/profile/abhinav.sharma2541/viz/GateSevenBasketballTicketRevenueLab/GateSevenTicketstrategy) · [Five-slide case study](docs/Ticketing_Case_Study.pdf) · [Interactive dashboard file](dashboard/Ticketing_Lab.html) · [Decision memo](docs/DECISION.md) · [SQL example](sql/example.sql)
+[Live Tableau workbook](https://public.tableau.com/app/profile/abhinav.sharma2541/viz/GateSevenBasketballTicketRevenueLab/GateSevenTicketstrategy) · [Five-slide case study](docs/Ticketing_Case_Study.pdf) · [Interactive dashboard file](dashboard/Ticketing_Lab.html) · [Decision memo](docs/DECISION.md) · [SQL example](sql/example.sql)
 
 Independent case study by Abhinav Sharma. The 82 Chicago home dates and opponents are historical. The arena, million-ticket ledger, prices and campaign responses are simulated. No affiliation with a team or league. No real revenue impact is claimed.
 
@@ -10,11 +10,13 @@ Independent case study by Abhinav Sharma. The 82 Chicago home dates and opponent
 
 ## Try the decision in 30 seconds
 
-In Tableau select a game to see booked revenue, paid sell-through, open seats, modeled gain and recommended actions across 24 sections. For the full pricing simulator, download the raw HTML dashboard file above and open it in a browser. It contains its data and runs offline. Start on March 1 against Milwaukee and choose **Test the offer**.
+Open **Ticket strategy** in Tableau and select March 1 against Milwaukee. Switch to **Arena** and hover over the outer section at the far left, Section 211. Then open **Pricing** with Mar 01 / MIL, Sec 211 and 10% off. Each tab has independent controls. Scroll to the top if the site header covers the tabs.
 
 - Section 211 has 292 open seats. At $79 the model anticipates 212 more ticket sales. A 10% discount takes the price to $71.10, above the $67 floor.
 - The offer must sell 237 tickets, **25 more than holding**, after a 2.5% refund allowance and $50 spend. At the default assumed response, 265 orders yield $1,991.16 more than holding.
-- Move demand response to zero. The same discount loses $1,682.93. The recommendation switches to hold. Reset, then try Philadelphia on December 26, Section 102. The discount breaches the price floor.
+- Compare the 100% row group (base response) with the 000% group (zero response). The same discount loses $1,682.93. The recommendation switches to hold. Try Philadelphia on December 26, Section 102. The discount breaches the price floor.
+
+Tableau shows five response assumptions together for each of five markdowns. For finer adjustments download the HTML dashboard file above, open it locally and choose **Test the offer**. It works offline.
 
 The largest projected inventory gap belongs to the Utah matchup. The largest conditional gain belongs to Milwaukee. More empty seats alone do not justify a larger discount. A controlled pilot would test whether the modeled response is credible.
 
@@ -23,7 +25,7 @@ The largest projected inventory gap belongs to the Utah matchup. The largest con
 - Python and DuckDB reconcile 13,776 inventory snapshots to 1,032,649 synthetic issues. Deduplicating entry scans removes 5,574 repeats without changing revenue.
 - All sections of each game stay together. Train on 41 games and select on 13. Refit on 54 before the final 28 games. Mean absolute error in final paid tickets per section was **21.18** for the random forest and **43.74** for the historical booking curve across 672 test observations. See the [audit](docs/audit.json).
 - The model forecasts baseline demand. Response to a campaign is an assumption. Recommendations reject price-floor breaches, infeasible volumes, negative half-response gains and nonpositive default gains. Sections are evaluated independently. Shared budgets and buyers moving between sections could reduce the total.
-- The [acceptance record](docs/UAT.md) distinguishes automated tests from business sign-off. The first native Tableau overview is public. The full arena and interactive offer controls currently run in the HTML dashboard. Power BI is pending.
+- The [acceptance record](docs/UAT.md) distinguishes automated tests from business sign-off. All three Tableau views are public. The HTML version links selections between views and provides the complete slider grid. Power BI is pending.
 
 ## Reproduce locally
 
@@ -46,6 +48,7 @@ The four BI extracts use about 150 MB. The comparison script was tested with Nod
 
 ```bash
 python dashboard/tableau/extracts.py
+python dashboard/tableau/web.py
 node tests/check_grid.mjs
 python -m pip install -r requirements-preview.txt
 python -m playwright install chromium

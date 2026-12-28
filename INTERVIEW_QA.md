@@ -32,9 +32,11 @@ Now set demand response to zero. The recommendation flips to hold. The model est
 
 **What would you improve?** Add campaign controls, quantify demand uncertainty at the game level, learn substitution between sections and jointly optimize under a marketing budget. First validate with real, appropriately licensed and anonymized ticketing data.
 
+**What would you demonstrate in Tableau?** In Pricing use Mar 01 / MIL, Sec 211 and 10% off. Hold at zero response, promote at half response and test the discount at base response. Base means the assumed 25% lift for this discount, so 212 projected orders become 265. The 100% label means one times that assumption. At 20% off, even a positive $1,613.74 projected gain fails the $67 price floor because the ticket would cost $63.20.
+
 ## Résumé wording after reviewing the build
 
 - Developed a Python and DuckDB ticketing simulation using 82 Chicago home matchups and over one million synthetic ticket records. Reconciled 13,776 booking snapshots against the ticket ledger.
-- Compared two forecasting approaches across 28 held-out games and built an interactive pricing dashboard to assess break-even volume, downside risk and price-floor constraints across 24 seating sections.
+- Compared two forecasting approaches across 28 held-out games and built a three-view Tableau workbook to assess break-even volume, downside risk and price-floor constraints across 24 seating sections.
 
-Describe this as an AI-assisted independent portfolio project. Do not claim a team engagement, actual revenue gains, business user sign-off or a Power BI implementation. The Tableau Public overview is live. The full slider implementation is currently in the HTML dashboard. Be ready to demonstrate code and calculations yourself.
+Describe this as an AI-assisted independent portfolio project. Do not claim a team engagement, actual revenue gains, business user sign-off or a Power BI implementation. The Tableau Public overview, arena and pricing comparison are live. The full slider implementation is currently in the HTML dashboard. Be ready to demonstrate code and calculations yourself.

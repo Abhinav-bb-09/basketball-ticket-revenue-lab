@@ -1,10 +1,12 @@
 # Tableau authoring kit
 
-**Status** • Four CSV extracts tested. The [live overview](https://public.tableau.com/app/profile/abhinav.sharma2541/viz/GateSevenBasketballTicketRevenueLab/GateSevenTicketstrategy) uses section_replay. The following plan covers the full three-view design. The HTML remains the complete working reference. All commercial data are synthetic. No accounts, credentials or live connections are required for the extracts.
+**Published December 28, 2026** · [Live workbook](https://public.tableau.com/app/profile/abhinav.sharma2541/viz/GateSevenBasketballTicketRevenueLab/GateSevenTicketstrategy)
+
+For the published version use the [web authoring instructions](#web-authoring-checkpoint). It uses three independent sources and separate tab controls. The full-grid Desktop design below is an optional alternative. The HTML dashboard is the working reference for linked selections and finer sliders. All commercial data are synthetic.
 
 Run `python build.py`, then `python dashboard/tableau/extracts.py`. Open the resulting CSVs as **separate data sources** using the text file connector. They are also bundled in the delivery ZIP. No physical joins. Use Tableau Desktop with Public publishing support where available. The optional `--hyper` code needs the local Hyper service and has not been run successfully in this environment.
 
-## Bindings
+## Optional Desktop design and bindings
 
 | File | Row grain | Use |
 |---|---|---|
@@ -15,7 +17,7 @@ Run `python build.py`, then `python dashboard/tableau/extracts.py`. Open the res
 
 Verify 672, 28,224, 168 and 1,735,776 rows respectively. Do not open the full offers file in a spreadsheet with a lower row limit. Use the URL-free CSV sources directly. Set game_id, section, vertex, days_left, response_pct and off_pct to whole numbers. Treat identifiers as dimensions. Parse chosen as Boolean and date as an ISO date. Tableau may prettify field names on import. Match calculations to actual field names.
 
-## Workbook controls
+## Optional Desktop controls
 
 Create shared integer parameters named Game (55–82, initial 74), Block (101–112 and 201–212, initial 211), Markdown (0–20 by one, initial 10), Response (0–200 by five, initial 100). In each source create a Boolean filter for its views. Set it to true. Do not apply the selected section filter to the full arena or to the full-game KPIs.
 
@@ -54,7 +56,7 @@ Add a select parameter action from section to Block. Set clearing to keep the cu
 
 Use offers with Offer filter. Require exactly three rows. Put action on Rows and ATTR(policy), MIN(ask), MIN(orders), MIN(net), MIN(gain), MIN(need) on the comparison sheet. Highlight ATTR(chosen). Duplicate it for a recommendation sheet and add chosen = true. Use the same filter for half, base and 1.5× response comparisons with downside, gain and upside. For the discount break-even view filter action to Discount, plot MIN(orders) against MIN(remaining), with a reference at MIN(gross)+MIN(need). The decision engine is precomputed for each parameter combination so the workbook uses the exact tested policy. An offer below the floor is visible but cannot win.
 
-## Layout and checks
+## Suggested Desktop layout and checks
 
 Use a 1280 × 920 desktop canvas, 32 px margins, 16 px gutters, a 64 px header and a tiled grid. Use deep navy #092A39, mint #83F0CB, teal #007765, amber #F2B46F and paper #F1F5F5. Add text status, a visible simulation disclosure, D−7 context, reset via Revert and page navigation. Create a vertical phone layout. Keep workbook filters and data sources clear of confidential data.
 
@@ -62,7 +64,7 @@ Use a 1280 × 920 desktop canvas, 32 px margins, 16 px gutters, a 64 px header a
 2. Select 211. Confirm 482 paid and 292 open. At 10 and 100, the recommendation must be Discount, $71.10, 25 extra orders required, 265 forecast and $1,991.16 base gain.
 3. Set response to zero and verify Hold. At markdown 20 the discount must show Below floor. Revert.
 4. Game 55, section 102 should hold. Verify the overview is unaffected by changes in the simulator. Check the three original browser screenshots against the Tableau layout.
-5. After authorization and account sign-in, publish only the reviewed public-safe workbook and confirm the public link opens while signed out. Cross-link GitHub and Tableau after verification. The first overview is already public. Keep the GitHub URL private until repository release.
+5. After authorization and account sign-in, publish only the reviewed public-safe workbook and confirm the public link opens while signed out. Cross-link GitHub and Tableau after verification. Keep the GitHub URL private until repository release.
 
 ## Web authoring checkpoint
 
@@ -74,19 +76,27 @@ To regenerate the two additional web inputs, run the core build and extract comm
 python dashboard/tableau/web.py
 ```
 
-Keep each CSV as its own source. The public overview uses section_replay. The two new sources are intended for separate tabs. Do not sum amounts across polygon vertices or across alternative offers.
+Keep each CSV as its own source. The public overview uses section_replay. Arena uses bowl.csv and Pricing uses pilot.csv. Enable Show sheets as tabs and keep the overview first. Each tab retains its own selection. Do not sum amounts across polygon vertices or across alternative offers.
 
-### Arena view tested in the editor
+### Published arena
 
 1. Load bowl.csv. Use the Matchup filter, choose Mar 01 / MIL, show a single-value list and disable the All option. The file contains 28,224 rows, with 42 vertices per section for 28 games and 24 sections.
 2. Set Marks to Polygon, Columns to AVG(X), Rows to AVG(Y), Path to Point Order in ascending text order, Detail to Block and Color to AVG(Paid Pct). Point Order uses leading zeroes. Coordinates already have the correct Y direction. Use Entire View, hide both axis headers and set Blue-Teal to a fixed range from 0 to 100.
 3. Add Inventory, Pace and Decision to Detail. Keep the visible label for simulated sales seven days before tipoff and explain that the geometry is illustrative. Each game should have 1,008 vertices. The Section 211 hover on Mar 01 / MIL showed 292 open seats and $1,991.16 modeled gain. Check that switching to Jan 14 / UTA changes the values. Keep one game selected.
-4. Confirm the game selector, top and bottom of the arena, tooltip and color scale remain visible after publishing. The editor preview was verified. The public release of this tab remains pending.
+4. Confirm the game selector, top and bottom of the arena, tooltip and color scale remain visible after publishing. The published map and Section 211 tooltip were checked in the public viewer.
 
-### Pricing comparison ready for authoring
+### Published pricing comparison
 
-1. Load pilot.csv as a separate source. It includes 50,400 rows covering 28 games, 24 sections, five markdown levels, five response settings and three actions. The complete grid remains available in offers.csv.
-2. Use single-value filters for Matchup, Block, Markdown and Response Scale. Hide All in every filter. Default to Mar 01 / MIL, Sec 211, 10% off and 100% response. The scale multiplies the assumed campaign response. A 100% setting uses the original assumptions. A 000% setting means zero additional demand.
-3. Display Strategy, Decision, Orders Open and Breakeven by row. Plot MIN(Gain Usd) relative to zero. Use price, future net cash, downside and upside as tooltip fields. Format the financial values as USD. Use explicit text for the picked action, floor breaches, limited capacity and downside risk. Only one row per selection can carry PICK.
-4. Require three action rows per selection. Verify the Milwaukee discount shows $71.10, a minimum of 25 extra orders and $1,991.16 conditional gain. With zero response the chosen action must switch to Hold. Dec 26 / PHI, Sec 102 at the default settings must show Hold and a floor breach for the discount.
-5. Recheck the live overview, map and calculator before announcing the update. Do not claim the native pricing view is complete until it has been tested in Tableau.
+1. Load pilot.csv separately. Use single-value dropdowns for Matchup and Block, plus a single-value list for Markdown. Hide All in each filter. Set Mar 01 / MIL, Sec 211, 10% off. The five markdowns run from 0% through 20% in steps of five points.
+2. Rename Response Scale to Response. Put Response, Strategy, Decision, Orders Open and Breakeven on Rows. Use MIN(Gain Usd) on Columns and show mark labels. Choose Entire View. Each selection has 15 rows, with three alternatives per response assumption. Never sum across alternatives or response groups.
+3. For color use `IF [Decision] = "PICK" THEN "Recommended" ELSE "Alternative" END`. Apply teal #00776B and slate #9CADBB respectively. Hide the generated legend title. Retain the text decision so a zero-length Hold bar is still identifiable.
+4. Add MIN of Price Usd, Net Usd, Downside Usd and Upside Usd to Detail. Use two decimals for these measures and Gain Usd. Show the action, policy, price, orders, break-even volume, projected cash and scenario gains in the tooltip. Explain that 100% uses the original assumed response and 000% means no extra demand.
+5. Rebuild and check the 50,400 records with web.py. The 28 games × 24 sections × 5 markdowns × 5 response settings give 16,800 scenarios with exactly one PICK per three actions. Automated checks cover all rows. Browser checks cover the examples below.
+
+| Case | Expected behavior |
+| --- | --- |
+| Mar 01 / MIL, Sec 211, 10% off | Hold at zero response. Promote at half response. At base response, the $71.10 discount needs 25 additional orders and projects 265 of 292 orders, $18,320.46 net and $1,991.16 gain. |
+| Same game and section, 20% off | At base response a $63.20 offer fails the $67 floor. Promote wins even though the discount projects $1,613.74 gain. |
+| Dec 26 / PHI, Sec 102, 10% off | The discount fails the floor and Hold wins at base response. |
+
+The three published views were checked in the signed-in public viewer. The overview was also checked signed out before the two tabs were added. The arena is illustrative. Use the same matchup manually on each tab. The web version has no cross-tab filter action or continuous response slider.

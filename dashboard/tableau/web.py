@@ -68,9 +68,14 @@ def verify_web_tables():
     import sys
 
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    from decimal import ROUND_HALF_UP, Decimal
     from types import SimpleNamespace
 
     from src.pricing import decide
+
+    def usd(amount):
+        cents = Decimal(str(amount)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+        return f"${cents:.2f}"
 
     rows = db.execute("""
         SELECT matchup,block,price,floor_price,remaining,gross
@@ -92,14 +97,29 @@ def verify_web_tables():
                         f"{response:03}% response",
                         q["action"],
                     )
-                    expected[k] = (q == best, q["base"], q["low"], q["high"])
+                    policy = q["reason"]
+                    if policy == "Eligible":
+                        policy = "Downside" if q["low"] < 0 else "Allowed"
+                    expected[k] = (
+                        "PICK" if q == best else policy,
+                        q["base"],
+                        q["low"],
+                        q["high"],
+                        usd(q["offer"]),
+                        f"{q['orders']} of {room}",
+                        "Baseline"
+                        if q["action"] == "Hold"
+                        else f"+{q['extra_needed']} orders",
+                        usd(q["net"]),
+                    )
     records = db.execute("""
-        SELECT matchup,block,markdown,response_scale,strategy,decision='PICK',
-               gain_usd,downside_usd,upside_usd
+        SELECT matchup,block,markdown,response_scale,strategy,decision,
+               gain_usd,downside_usd,upside_usd,price_usd,orders_open,breakeven,net_usd
         FROM read_csv_auto('outputs/tableau/pilot.csv')
     """).fetchall()
     for r in records:
-        assert expected.pop(r[:5]) == r[5:], r
+        target = expected.pop(r[:5])
+        assert target == r[5:], (r, target)
     assert not expected
     assert db.execute("""
         SELECT count(*) FROM (
