@@ -44,3 +44,11 @@ D --> P["Forecast and scenarios"]
 F --> V["Held-out evaluation"]
 P --> V
 ```
+
+## Forecast and campaign assumptions
+
+Game IDs 1–41 train the first models. IDs 42–54 validate and select the lowest mean absolute error (MAE) in final paid seats per game-section. Refit on 1–54 and test once on IDs 55–82. The last training game is before the first seven-day cutoff of each evaluation block. Each row has equal weight. These 672 test rows contain 28 games with correlated sections. Forecast quality applies only to this simulator.
+
+Baseline uses mean final-week conversion of open seats from the same section, weekend flag and assumed opponent tier, smoothed with three section-average pseudo-games. The challenger is a random forest predicting this conversion with D-7 input features only. Round gross bookings to whole tickets, then multiply by 0.975 for expected retained seats. No realized sales after D-7 or scans enter features. Later outcomes are used for scoring only.
+
+All three actions affect future bookings. Hold costs $0. Promote assumes 7% more orders at full price and $180 cost per section. Discount assumes 2.5% more orders per percentage point of discount, $50 cost and a 0–20% range constrained by the section floor. These are sensitivity assumptions, not fitted elasticities. Net = capped gross orders × price × 0.975 − campaign cost. Extra orders to break even = ceiling of (foregone yield on baseline orders + campaign cost) / retained offer price. Display the full downside (half response), base and upside (1.5× response). Reject negative downside, below-floor, impossible or nonpositive-base interventions. Compare remaining candidates by base net gain. If none qualify, hold. Zero response is an additional stress test. This analysis excludes substitution across sections, shared marketing budgets and correlated uptake. Do not treat modeled gains as realized revenue or profit.
