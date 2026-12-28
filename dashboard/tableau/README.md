@@ -63,3 +63,30 @@ Use a 1280 × 920 desktop canvas, 32 px margins, 16 px gutters, a 64 px header a
 3. Set response to zero and verify Hold. At markdown 20 the discount must show Below floor. Revert.
 4. Game 55, section 102 should hold. Verify the overview is unaffected by changes in the simulator. Check the three original browser screenshots against the Tableau layout.
 5. After authorization and account sign-in, publish only the reviewed public-safe workbook and confirm the public link opens while signed out. Cross-link GitHub and Tableau after verification. The first overview is already public. Keep the GitHub URL private until repository release.
+
+## Web authoring checkpoint
+
+The first public release includes the game ranking, summary metrics and section table. Selecting the Los Angeles game on Jan 26 updated the public detail table. Revert restored March 1 against Milwaukee. The verification used a signed-in Tableau browser.
+
+To regenerate the two additional web inputs, run the core build and extract commands above, then run the following from the repository root.
+
+```bash
+python dashboard/tableau/web.py
+```
+
+Keep each CSV as its own source. The public overview uses section_replay. The two new sources are intended for separate tabs. Do not sum amounts across polygon vertices or across alternative offers.
+
+### Arena view tested in the editor
+
+1. Load bowl.csv. Use the Matchup filter, choose Mar 01 / MIL, show a single-value list and disable the All option. The file contains 28,224 rows, with 42 vertices per section for 28 games and 24 sections.
+2. Set Marks to Polygon, Columns to AVG(X), Rows to AVG(Y), Path to Point Order in ascending text order, Detail to Block and Color to AVG(Paid Pct). Point Order uses leading zeroes. Coordinates already have the correct Y direction. Use Entire View, hide both axis headers and set Blue-Teal to a fixed range from 0 to 100.
+3. Add Inventory, Pace and Decision to Detail. Keep the visible label for simulated sales seven days before tipoff and explain that the geometry is illustrative. Each game should have 1,008 vertices. The Section 211 hover on Mar 01 / MIL showed 292 open seats and $1,991.16 modeled gain. Check that switching to Jan 14 / UTA changes the values. Keep one game selected.
+4. Confirm the game selector, top and bottom of the arena, tooltip and color scale remain visible after publishing. The editor preview was verified. The public release of this tab remains pending.
+
+### Pricing comparison ready for authoring
+
+1. Load pilot.csv as a separate source. It includes 50,400 rows covering 28 games, 24 sections, five markdown levels, five response settings and three actions. The complete grid remains available in offers.csv.
+2. Use single-value filters for Matchup, Block, Markdown and Response Scale. Hide All in every filter. Default to Mar 01 / MIL, Sec 211, 10% off and 100% response. The scale multiplies the assumed campaign response. A 100% setting uses the original assumptions. A 000% setting means zero additional demand.
+3. Display Strategy, Decision, Orders Open and Breakeven by row. Plot MIN(Gain Usd) relative to zero. Use price, future net cash, downside and upside as tooltip fields. Format the financial values as USD. Use explicit text for the picked action, floor breaches, limited capacity and downside risk. Only one row per selection can carry PICK.
+4. Require three action rows per selection. Verify the Milwaukee discount shows $71.10, a minimum of 25 extra orders and $1,991.16 conditional gain. With zero response the chosen action must switch to Hold. Dec 26 / PHI, Sec 102 at the default settings must show Hold and a floor breach for the discount.
+5. Recheck the live overview, map and calculator before announcing the update. Do not claim the native pricing view is complete until it has been tested in Tableau.
