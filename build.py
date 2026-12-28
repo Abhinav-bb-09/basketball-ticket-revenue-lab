@@ -53,3 +53,5 @@ for t in ['games','inventory','tickets','scans','snapshots','final_results','dec
 db.execute("USE lab")
 db.execute('CREATE OR REPLACE VIEW' + Path('sql/snapshots.sql').read_text().split('CREATE OR REPLACE VIEW')[-1])
 db.close()
+from src.export import export
+export(OUT)
