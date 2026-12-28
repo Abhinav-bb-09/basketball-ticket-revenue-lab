@@ -1,18 +1,742 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Gate Seven • Chicago Ticket Revenue Lab</title>
 <style>
-:root{--ink:#102c38;--muted:#516a73;--teal:#007765;--mint:#83f0cb;--line:#d9e3e3;--paper:#f1f5f5;--navy:#092a39;--gold:#ffc57f}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.45 'Segoe UI',Arial,sans-serif;font-variant-numeric:tabular-nums}
-button,select,input{font:inherit;cursor:pointer;color:inherit}button,select{border:1px solid var(--line);border-radius:8px;background:white;padding:9px 14px;font-weight:600}button:hover,select:hover{border-color:var(--teal)}button:focus-visible,select:focus-visible,[tabindex]:focus-visible,input:focus-visible{outline:3px solid #f4a641;outline-offset:2px}h1,h2,h3,p{margin:0}h1{font-size:30px;line-height:1.15;letter-spacing:-1px}h2{font-size:19px;letter-spacing:-.4px}p{color:var(--muted)}small{font-size:12px;color:var(--muted)}.wrap{max-width:1300px;margin:auto;padding:0 32px}.flex,header,.brand,nav,.controls,.tools,.title{display:flex;align-items:center;gap:12px}.split,header,.title{justify-content:space-between}.top{background:#061f2d;color:white}header{min-height:70px}.brand{letter-spacing:-1px;font-weight:800;font-size:21px;gap:9px}.brand em{color:var(--mint);font-style:normal}nav button,.plain{border:0;background:none;font-size:14px}nav button{color:#bfd1d7;border-radius:0;border-bottom:3px solid transparent;padding:23px 17px 20px}nav button.active,nav button:hover{color:white;border-color:var(--mint)}.tag,.eyebrow{letter-spacing:1.5px;text-transform:uppercase;font-weight:700;font-size:11px}.tag{font-size:10px;background:#183d49;border-radius:4px;color:#aceaDB;padding:6px 9px}.eyebrow{color:var(--teal);margin-bottom:7px}.title{margin:23px 0 18px}.controls{gap:8px;flex-wrap:wrap}.controls select{min-width:210px}.grid{display:grid;gap:16px}.kpis{grid-template-columns:repeat(4,1fr);gap:14px;margin:16px 0}.card,.kpi{border-radius:14px;border:1px solid var(--line);background:white;padding:20px 22px;min-width:0}.kpi{padding:16px 19px}.kpi strong{display:block;font-size:29px;letter-spacing:-1px;margin:4px 0}.kpi b{font-size:13px;color:var(--muted)}.kpi:last-child{background:#e0f7ef;border-color:#bce6d8}.kpi:last-child strong,.pos{color:var(--teal)}.neg{color:#ab461e}.hero{position:relative;overflow:hidden;border-radius:16px;background:radial-gradient(ellipse at 80% 70%,#165467,#082b3b 66%);color:white;display:grid;grid-template-columns:1.12fr 1fr;align-items:center;padding:12px 32px;gap:20px}.hero h2{font-size:clamp(26px,2.2vw,34px);line-height:1.17;letter-spacing:-1px;margin:11px 0}.hero .eyebrow{color:var(--mint)}.hero p{color:#d5e5e8;font-size:15px;max-width:535px;line-height:1.55}.hero article{padding:13px 0}.hero small{color:#b8d6de}.hero .tools{margin-top:20px;flex-wrap:wrap}.go{color:#07352f;border-color:transparent;background:var(--mint);font-weight:700}.go:hover{background:#c2ffe8}.secondary{background:transparent;color:white;border-color:#567581}.secondary:hover{border-color:white}.court{display:block;width:100%;height:100%;max-height:395px;margin:auto}.hero .court{height:238px}.hero .map{min-width:0;position:relative}.block{cursor:pointer}.block:hover polygon,.block:focus polygon{stroke:white;stroke-width:3}.duo{grid-template-columns:1.06fr 1fr}.sub{margin-top:4px;font-size:13px}.legend{display:flex;gap:15px;align-items:center;flex-wrap:wrap;font-size:12px}.leg{display:flex;align-items:center;gap:6px}.dot{width:10px;height:10px;border-radius:2px;background:var(--c);display:inline-block}.map .legend{justify-content:center;color:#ddf2fa;margin:5px 0}.chart{display:block;width:100%;margin-top:6px}.tablebox{overflow:auto;max-height:315px;margin-top:12px}table{width:100%;border-collapse:collapse;text-align:right;font-size:13px;white-space:nowrap}td,th{padding:10px 8px;border-bottom:1px solid #e4eaed}th{color:var(--muted);font-size:11px;letter-spacing:.4px;text-transform:uppercase;background:#f4f7f7;position:sticky;top:0}th:first-child,td:first-child{text-align:left}tr.selected,tr:hover{background:#ecfaf6}.link{padding:1px 2px;border:0;background:none;color:var(--teal);font-weight:bold}.link:hover{text-decoration:underline}.mini{font-size:12px;padding:7px 11px}.dark{background:var(--navy);color:white;border:none}.dark small,.dark p{color:#c0d8de}.dark .eyebrow{color:var(--mint)}.space{margin-top:16px}.row{padding:12px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:15px}.row b{font-size:16px}footer{padding:18px 0 30px;color:var(--muted);font-size:12px}.chip{display:inline-block;font-size:12px;color:#007464;background:#dcf7ec;border-radius:4px;padding:4px 7px;font-weight:bold}.arenaCols{grid-template-columns:1.55fr 1fr}.simCols{grid-template-columns:.83fr 1.4fr}input[type=range]{width:100%;accent-color:var(--teal);margin:11px 0}label{display:block;font-weight:bold}output{font-size:19px;color:var(--teal)}.range{margin:20px 0}.range label{display:flex;justify-content:space-between;align-items:center}.note{padding:13px 16px;border-radius:9px;background:#f1f6f6;font-size:13px;line-height:1.6}.decision{font-size:25px;letter-spacing:-.5px}.accent{color:var(--mint)}.dark .row{border-color:#345560}.dark .go{margin-top:18px}.bar{height:9px;background:#dfe9e9;border-radius:4px;overflow:hidden;margin:8px 0}.bar span{display:block;height:100%;background:#078677}.bigrange{padding:15px 0 7px}.bigrange b{font-size:22px}.scenarios{grid-template-columns:repeat(3,1fr);gap:12px}.scenarios div{background:rgba(255,255,255,.09);border-radius:8px;padding:13px}.scenarios b{display:block;font-size:22px;letter-spacing:-.6px}.value{font-weight:700;font-size:18px}.caseLabel{font-size:13px;color:#b2cdd6;margin-top:8px}dialog{width:min(600px,94vw);padding:26px;border:0;border-radius:15px;color:var(--ink)}dialog::backdrop{background:#0a202acc}dialog p{margin:12px 0}.tip{position:fixed;pointer-events:none;z-index:12;background:#061d29;color:white;max-width:235px;padding:11px 15px;border:1px solid #58868e;border-radius:9px;font-size:13px;box-shadow:0 5px 22px #001a2930}.tip[hidden]{display:none}.top .plain{color:white}.map text{pointer-events:none}.largeonly{display:inline}.tools{flex-wrap:wrap}.tiny{font-size:12px}
-@media(max-width:1000px){.wrap{padding:0 20px}.duo,.simCols{grid-template-columns:1fr}.title{align-items:flex-start;flex-direction:column}.kpi{padding:13px}.kpi strong{font-size:24px}.hero{padding:16px 22px}.hero .court{height:210px}.largeonly{display:none}.arenaCols{grid-template-columns:1fr 1fr}.brand{font-size:18px}nav button{padding:20px 10px 17px}.card{padding:17px}}
-@media(max-width:720px){header{flex-wrap:wrap;gap:0;padding-top:12px}nav{order:3;flex-basis:100%;justify-content:space-between}nav button{font-size:13px;padding:14px 6px 11px}.top .plain{font-size:12px;padding:6px}.wrap{padding:0 13px}.hero,.kpis,.arenaCols{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr);gap:8px}.kpi{padding:12px 10px}.kpi strong{font-size:23px}.kpi small{font-size:11px}.kpi b{font-size:12px}.hero{gap:0;padding:14px 18px}.hero .court{height:195px}.title{margin:17px 0 12px}.title h1{font-size:25px}.controls{gap:6px;width:100%}.controls select{min-width:0;max-width:100%;font-size:13px}.controls .plain{padding:7px}.hero .tools{margin-top:13px;gap:8px}.tools button{font-size:12px;padding:9px}.card{padding:14px}.tag{font-size:9px}.scenarios{gap:4px}.scenarios b{font-size:16px}.scenarios div{padding:9px 5px}.legend{font-size:11px;gap:9px}.grid>*{min-width:0}.chart{min-height:160px}h2{font-size:17px}.mini{font-size:11px}.flex{flex-wrap:wrap}.controls select:first-child{flex:1}.top .tools{gap:5px}.hero article{padding:5px 0}td,th{padding:9px 6px}.caseLabel{font-size:12px}}
-@media(max-width:600px){
- #offers table,#offers tbody{display:block}#offers thead{display:none}
- #offers tr{display:grid;grid-template-columns:repeat(3,1fr);padding:7px 0;border-bottom:1px solid var(--line)}
- #offers td{text-align:left;border:0;padding:4px 6px;white-space:normal}
- #offers td:before{content:attr(data-t);display:block;color:var(--muted);font-size:10px;text-transform:uppercase}
- #offers .tablebox{max-height:none}.chart text{font-size:16px}
- .arenaCols+.card .tablebox{max-height:360px}
- .duo td,.duo th{padding:9px 4px}.duo th{font-size:10px}
+:root {
+  --ink: #102c38;
+  --muted: #516a73;
+  --teal: #007765;
+  --mint: #83f0cb;
+  --line: #d9e3e3;
+  --paper: #f1f5f5;
+  --navy: #092a39;
+  --gold: #ffc57f;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    14px/1.45 "Segoe UI",
+    Arial,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+button,
+select,
+input {
+  font: inherit;
+  cursor: pointer;
+  color: inherit;
+}
+button,
+select {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+  padding: 9px 14px;
+  font-weight: 600;
+}
+button:hover,
+select:hover {
+  border-color: var(--teal);
+}
+button:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible,
+input:focus-visible {
+  outline: 3px solid #f4a641;
+  outline-offset: 2px;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: 30px;
+  line-height: 1.15;
+  letter-spacing: -1px;
+}
+h2 {
+  font-size: 19px;
+  letter-spacing: -0.4px;
+}
+p {
+  color: var(--muted);
+}
+small {
+  font-size: 12px;
+  color: var(--muted);
+}
+.wrap {
+  max-width: 1300px;
+  margin: auto;
+  padding: 0 32px;
+}
+.flex,
+header,
+.brand,
+nav,
+.controls,
+.tools,
+.title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.split,
+header,
+.title {
+  justify-content: space-between;
+}
+.top {
+  background: #061f2d;
+  color: white;
+}
+header {
+  min-height: 70px;
+}
+.brand {
+  letter-spacing: -1px;
+  font-weight: 800;
+  font-size: 21px;
+  gap: 9px;
+}
+.brand em {
+  color: var(--mint);
+  font-style: normal;
+}
+nav button,
+.plain {
+  border: 0;
+  background: none;
+  font-size: 14px;
+}
+nav button {
+  color: #bfd1d7;
+  border-radius: 0;
+  border-bottom: 3px solid transparent;
+  padding: 23px 17px 20px;
+}
+nav button.active,
+nav button:hover {
+  color: white;
+  border-color: var(--mint);
+}
+.tag,
+.eyebrow {
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-weight: 700;
+  font-size: 11px;
+}
+.tag {
+  font-size: 10px;
+  background: #183d49;
+  border-radius: 4px;
+  color: #aceadb;
+  padding: 6px 9px;
+}
+.eyebrow {
+  color: var(--teal);
+  margin-bottom: 7px;
+}
+.title {
+  margin: 23px 0 18px;
+}
+.controls {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.controls select {
+  min-width: 210px;
+}
+.grid {
+  display: grid;
+  gap: 16px;
+}
+.kpis {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin: 16px 0;
+}
+.card,
+.kpi {
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: white;
+  padding: 20px 22px;
+  min-width: 0;
+}
+.kpi {
+  padding: 16px 19px;
+}
+.kpi strong {
+  display: block;
+  font-size: 29px;
+  letter-spacing: -1px;
+  margin: 4px 0;
+}
+.kpi b {
+  font-size: 13px;
+  color: var(--muted);
+}
+.kpi:last-child {
+  background: #e0f7ef;
+  border-color: #bce6d8;
+}
+.kpi:last-child strong,
+.pos {
+  color: var(--teal);
+}
+.neg {
+  color: #ab461e;
+}
+.hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  background: radial-gradient(ellipse at 80% 70%, #165467, #082b3b 66%);
+  color: white;
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  align-items: center;
+  padding: 12px 32px;
+  gap: 20px;
+}
+.hero h2 {
+  font-size: clamp(26px, 2.2vw, 34px);
+  line-height: 1.17;
+  letter-spacing: -1px;
+  margin: 11px 0;
+}
+.hero .eyebrow {
+  color: var(--mint);
+}
+.hero p {
+  color: #d5e5e8;
+  font-size: 15px;
+  max-width: 535px;
+  line-height: 1.55;
+}
+.hero article {
+  padding: 13px 0;
+}
+.hero small {
+  color: #b8d6de;
+}
+.hero .tools {
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+.go {
+  color: #07352f;
+  border-color: transparent;
+  background: var(--mint);
+  font-weight: 700;
+}
+.go:hover {
+  background: #c2ffe8;
+}
+.secondary {
+  background: transparent;
+  color: white;
+  border-color: #567581;
+}
+.secondary:hover {
+  border-color: white;
+}
+.court {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 395px;
+  margin: auto;
+}
+.hero .court {
+  height: 238px;
+}
+.hero .map {
+  min-width: 0;
+  position: relative;
+}
+.block {
+  cursor: pointer;
+}
+.block:hover polygon,
+.block:focus polygon {
+  stroke: white;
+  stroke-width: 3;
+}
+.duo {
+  grid-template-columns: 1.06fr 1fr;
+}
+.sub {
+  margin-top: 4px;
+  font-size: 13px;
+}
+.legend {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+.leg {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--c);
+  display: inline-block;
+}
+.map .legend {
+  justify-content: center;
+  color: #ddf2fa;
+  margin: 5px 0;
+}
+.chart {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+}
+.tablebox {
+  overflow: auto;
+  max-height: 315px;
+  margin-top: 12px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+  font-size: 13px;
+  white-space: nowrap;
+}
+td,
+th {
+  padding: 10px 8px;
+  border-bottom: 1px solid #e4eaed;
+}
+th {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  background: #f4f7f7;
+  position: sticky;
+  top: 0;
+}
+th:first-child,
+td:first-child {
+  text-align: left;
+}
+tr.selected,
+tr:hover {
+  background: #ecfaf6;
+}
+.link {
+  padding: 1px 2px;
+  border: 0;
+  background: none;
+  color: var(--teal);
+  font-weight: bold;
+}
+.link:hover {
+  text-decoration: underline;
+}
+.mini {
+  font-size: 12px;
+  padding: 7px 11px;
+}
+.dark {
+  background: var(--navy);
+  color: white;
+  border: none;
+}
+.dark small,
+.dark p {
+  color: #c0d8de;
+}
+.dark .eyebrow {
+  color: var(--mint);
+}
+.space {
+  margin-top: 16px;
+}
+.row {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+.row b {
+  font-size: 16px;
+}
+footer {
+  padding: 18px 0 30px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.chip {
+  display: inline-block;
+  font-size: 12px;
+  color: #007464;
+  background: #dcf7ec;
+  border-radius: 4px;
+  padding: 4px 7px;
+  font-weight: bold;
+}
+.arenaCols {
+  grid-template-columns: 1.55fr 1fr;
+}
+.simCols {
+  grid-template-columns: 0.83fr 1.4fr;
+}
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--teal);
+  margin: 11px 0;
+}
+label {
+  display: block;
+  font-weight: bold;
+}
+output {
+  font-size: 19px;
+  color: var(--teal);
+}
+.range {
+  margin: 20px 0;
+}
+.range label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.note {
+  padding: 13px 16px;
+  border-radius: 9px;
+  background: #f1f6f6;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.decision {
+  font-size: 25px;
+  letter-spacing: -0.5px;
+}
+.accent {
+  color: var(--mint);
+}
+.dark .row {
+  border-color: #345560;
+}
+.dark .go {
+  margin-top: 18px;
+}
+.bar {
+  height: 9px;
+  background: #dfe9e9;
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 8px 0;
+}
+.bar span {
+  display: block;
+  height: 100%;
+  background: #078677;
+}
+.bigrange {
+  padding: 15px 0 7px;
+}
+.bigrange b {
+  font-size: 22px;
+}
+.scenarios {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.scenarios div {
+  background: rgba(255, 255, 255, 0.09);
+  border-radius: 8px;
+  padding: 13px;
+}
+.scenarios b {
+  display: block;
+  font-size: 22px;
+  letter-spacing: -0.6px;
+}
+.value {
+  font-weight: 700;
+  font-size: 18px;
+}
+.caseLabel {
+  font-size: 13px;
+  color: #b2cdd6;
+  margin-top: 8px;
+}
+dialog {
+  width: min(600px, 94vw);
+  padding: 26px;
+  border: 0;
+  border-radius: 15px;
+  color: var(--ink);
+}
+dialog::backdrop {
+  background: #0a202acc;
+}
+dialog p {
+  margin: 12px 0;
+}
+.tip {
+  position: fixed;
+  pointer-events: none;
+  z-index: 12;
+  background: #061d29;
+  color: white;
+  max-width: 235px;
+  padding: 11px 15px;
+  border: 1px solid #58868e;
+  border-radius: 9px;
+  font-size: 13px;
+  box-shadow: 0 5px 22px #001a2930;
+}
+.tip[hidden] {
+  display: none;
+}
+.top .plain {
+  color: white;
+}
+.map text {
+  pointer-events: none;
+}
+.largeonly {
+  display: inline;
+}
+.tools {
+  flex-wrap: wrap;
+}
+.tiny {
+  font-size: 12px;
+}
+@media (max-width: 1000px) {
+  .wrap {
+    padding: 0 20px;
+  }
+  .duo,
+  .simCols {
+    grid-template-columns: 1fr;
+  }
+  .title {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .kpi {
+    padding: 13px;
+  }
+  .kpi strong {
+    font-size: 24px;
+  }
+  .hero {
+    padding: 16px 22px;
+  }
+  .hero .court {
+    height: 210px;
+  }
+  .largeonly {
+    display: none;
+  }
+  .arenaCols {
+    grid-template-columns: 1fr 1fr;
+  }
+  .brand {
+    font-size: 18px;
+  }
+  nav button {
+    padding: 20px 10px 17px;
+  }
+  .card {
+    padding: 17px;
+  }
+}
+@media (max-width: 720px) {
+  header {
+    flex-wrap: wrap;
+    gap: 0;
+    padding-top: 12px;
+  }
+  nav {
+    order: 3;
+    flex-basis: 100%;
+    justify-content: space-between;
+  }
+  nav button {
+    font-size: 13px;
+    padding: 14px 6px 11px;
+  }
+  .top .plain {
+    font-size: 12px;
+    padding: 6px;
+  }
+  .wrap {
+    padding: 0 13px;
+  }
+  .hero,
+  .kpis,
+  .arenaCols {
+    grid-template-columns: 1fr;
+  }
+  .kpis {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .kpi {
+    padding: 12px 10px;
+  }
+  .kpi strong {
+    font-size: 23px;
+  }
+  .kpi small {
+    font-size: 11px;
+  }
+  .kpi b {
+    font-size: 12px;
+  }
+  .hero {
+    gap: 0;
+    padding: 14px 18px;
+  }
+  .hero .court {
+    height: 195px;
+  }
+  .title {
+    margin: 17px 0 12px;
+  }
+  .title h1 {
+    font-size: 25px;
+  }
+  .controls {
+    gap: 6px;
+    width: 100%;
+  }
+  .controls select {
+    min-width: 0;
+    max-width: 100%;
+    font-size: 13px;
+  }
+  .controls .plain {
+    padding: 7px;
+  }
+  .hero .tools {
+    margin-top: 13px;
+    gap: 8px;
+  }
+  .tools button {
+    font-size: 12px;
+    padding: 9px;
+  }
+  .card {
+    padding: 14px;
+  }
+  .tag {
+    font-size: 9px;
+  }
+  .scenarios {
+    gap: 4px;
+  }
+  .scenarios b {
+    font-size: 16px;
+  }
+  .scenarios div {
+    padding: 9px 5px;
+  }
+  .legend {
+    font-size: 11px;
+    gap: 9px;
+  }
+  .grid > * {
+    min-width: 0;
+  }
+  .chart {
+    min-height: 160px;
+  }
+  h2 {
+    font-size: 17px;
+  }
+  .mini {
+    font-size: 11px;
+  }
+  .flex {
+    flex-wrap: wrap;
+  }
+  .controls select:first-child {
+    flex: 1;
+  }
+  .top .tools {
+    gap: 5px;
+  }
+  .hero article {
+    padding: 5px 0;
+  }
+  td,
+  th {
+    padding: 9px 6px;
+  }
+  .caseLabel {
+    font-size: 12px;
+  }
+}
+@media (max-width: 600px) {
+  #offers table,
+  #offers tbody {
+    display: block;
+  }
+  #offers thead {
+    display: none;
+  }
+  #offers tr {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 7px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  #offers td {
+    text-align: left;
+    border: 0;
+    padding: 4px 6px;
+    white-space: normal;
+  }
+  #offers td:before {
+    content: attr(data-t);
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    text-transform: uppercase;
+  }
+  #offers .tablebox {
+    max-height: none;
+  }
+  .chart text {
+    font-size: 16px;
+  }
+  .arenaCols + .card .tablebox {
+    max-height: 360px;
+  }
+  .duo td,
+  .duo th {
+    padding: 9px 4px;
+  }
+  .duo th {
+    font-size: 10px;
+  }
 }
 </style>
 <div class="top"><div class="wrap"><header><div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#83f0cb"/><path d="M2 16h28M16 1v30M5 5q20 11 0 22M27 5Q7 16 27 27" stroke="#092a39" fill="none" stroke-width="1.8" transform="rotate(-26 16 16)"/></svg><span>GATE <em>SEVEN</em></span></div><nav id="nav"></nav><div class="tools"><span class="tag">Simulated sales</span><button class="plain" onclick="document.querySelector('dialog').showModal()">Method</button></div></header></div></div>
@@ -26,106 +750,312 @@ button,select,input{font:inherit;cursor:pointer;color:inherit}button,select{bord
 <p><b>Rule.</b> Maximize projected net gain versus holding price subject to seat limits, price floors and nonnegative downside. Hold on ties with zero, infeasibility or weak economics. Explore one section at a time. Gains do not account for buyers switching sections.</p>
 <small>Abhinav Sharma · Independent ticketing case study · Seed 271226</small></dialog>
 <script>
-const data=/*DATA*/;
-const rows=data.rows.map(a=>Object.fromEntries(data.cols.map((k,i)=>[k,a[i]])));
-const el=s=>document.querySelector(s), num=n=>Math.round(n).toLocaleString('en-US'), usd=n=>(n<-.0001?'−':'')+'$'+num(Math.abs(n)), gain=n=>(n>.0001?'+':'')+usd(n), pct=n=>(n*100).toFixed(1)+'%', cash=n=>'$'+n.toFixed(2),sum=(rr,k)=>rr.reduce((a,r)=>a+(typeof k==='function'?k(r):r[k]),0);
-const date=(d,offset=0)=>new Date(Date.parse(d)+86400000*offset).toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'});
-function compare(r,off=10,response=100){
- let q=[['Hold',0,0,0],['Promote',0,180,.07],['Discount',off,50,.025*off]].map(([action,cut,cost,lift])=>{
- let ask=+(r.price*(1-cut/100)).toFixed(2), need=Math.ceil(((r.price-ask)*r.gross*.975+cost)/(ask*.975)-1e-8),
- reason=ask<r.floor_price?'Below floor':!r.remaining&&action!='Hold'?'No inventory':need>r.remaining-r.gross?'Capacity':'Eligible';
- let calc=m=>Math.min(r.remaining,Math.round(r.gross*(1+m*lift*response/100)+1e-8)), net=m=>calc(m)*ask*.975-cost,delta=m=>+(net(m)-r.price*.975*r.gross).toFixed(6);
- return {action,ask,cost,need,reason,low:delta(.5),base:delta(1),high:delta(1.5),orders:calc(1),net:net(1)}});
- let best=q.reduce((a,b)=>b.reason==='Eligible'&&b.low>=0&&b.base>a.base?b:a,q[0]);
- return {q,best}
+const data = /*DATA*/;
+const rows = data.rows.map((a) => Object.fromEntries(data.cols.map((k, i) => [k, a[i]])));
+const el = (s) => document.querySelector(s),
+  num = (n) => Math.round(n).toLocaleString("en-US"),
+  usd = (n) => (n < -0.0001 ? "−" : "") + "$" + num(Math.abs(n)),
+  gain = (n) => (n > 0.0001 ? "+" : "") + usd(n),
+  pct = (n) => (n * 100).toFixed(1) + "%",
+  cash = (n) => "$" + n.toFixed(2),
+  sum = (rr, k) => rr.reduce((a, r) => a + (typeof k === "function" ? k(r) : r[k]), 0);
+const date = (d, offset = 0) =>
+  new Date(Date.parse(d) + 86400000 * offset).toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+function compare(r, off = 10, response = 100) {
+  let q = [
+    ["Hold", 0, 0, 0],
+    ["Promote", 0, 180, 0.07],
+    ["Discount", off, 50, 0.025 * off],
+  ].map(([action, cut, cost, lift]) => {
+    let ask = +(r.price * (1 - cut / 100)).toFixed(2),
+      need = Math.ceil(((r.price - ask) * r.gross * 0.975 + cost) / (ask * 0.975) - 1e-8),
+      reason =
+        ask < r.floor_price
+          ? "Below floor"
+          : !r.remaining && action != "Hold"
+            ? "No inventory"
+            : need > r.remaining - r.gross
+              ? "Capacity"
+              : "Eligible";
+    let calc = (m) =>
+        Math.min(r.remaining, Math.round(r.gross * (1 + (m * lift * response) / 100) + 1e-8)),
+      net = (m) => calc(m) * ask * 0.975 - cost,
+      delta = (m) => +(net(m) - r.price * 0.975 * r.gross).toFixed(6);
+    return {
+      action,
+      ask,
+      cost,
+      need,
+      reason,
+      low: delta(0.5),
+      base: delta(1),
+      high: delta(1.5),
+      orders: calc(1),
+      net: net(1),
+    };
+  });
+  let best = q.reduce(
+    (a, b) => (b.reason === "Eligible" && b.low >= 0 && b.base > a.base ? b : a),
+    q[0],
+  );
+  return { q, best };
 }
-rows.forEach(r=>r.pick=compare(r).best);
-const games=[...new Set(rows.map(r=>r.game_id))].map(id=>{
- const t=rows.filter(r=>r.game_id===id),r=t[0],seats=sum(t,x=>x.capacity-x.comps),top=t.slice().sort((a,b)=>b.pick.base-a.pick.base)[0];
- return {id,t,top,seats,date:r.date,opp:r.opponent,net:sum(t,'net_sales'),paid:sum(t,'paid'),room:sum(t,'remaining'),end:sum(t,x=>x.paid+.975*x.gross),delta:sum(t,x=>x.pick.base)}
+rows.forEach((r) => (r.pick = compare(r).best));
+const games = [...new Set(rows.map((r) => r.game_id))].map((id) => {
+  const t = rows.filter((r) => r.game_id === id),
+    r = t[0],
+    seats = sum(t, (x) => x.capacity - x.comps),
+    top = t.slice().sort((a, b) => b.pick.base - a.pick.base)[0];
+  return {
+    id,
+    t,
+    top,
+    seats,
+    date: r.date,
+    opp: r.opponent,
+    net: sum(t, "net_sales"),
+    paid: sum(t, "paid"),
+    room: sum(t, "remaining"),
+    end: sum(t, (x) => x.paid + 0.975 * x.gross),
+    delta: sum(t, (x) => x.pick.base),
+  };
 });
-let page=0,gid=74,sec=211,off=10,resp=100,mode='sales',sort='room';
-const vs=g=>'CHI vs '+g.opp, game=()=>games.find(g=>g.id==gid),current=()=>game().t.find(r=>r.section==sec);
-function go(i){page=i;render();window.scrollTo(0,0)}
-function changeGame(id,open=false){gid=+id;sec=game().top.section;if(open)go(1);else render()}
-function reset(){gid=74;sec=211;off=10;resp=100;mode='sales';sort='room';go(0)}
-function select(s,p=1){sec=+s;go(p)}
-const option=(v,s,x)=>'<option value="'+v+'" '+(v==s?'selected':'')+'>'+x+'</option>';
-const kpi=(a,b,c)=>'<div class="kpi"><b>'+a+'</b><strong>'+b+'</strong><small>'+c+'</small></div>';
-const row=(a,b)=>'<div class="row"><span>'+a+'</span><b>'+b+'</b></div>';
-const legend=(a)=>'<div class="legend">'+a.map(([col,txt])=>'<span class="leg"><i class="dot" style="--c:'+col+'"></i>'+txt+'</span>').join('')+'</div>';
-function arena(active,mini=false){
- let pal=mode==='sales'||mini?['#f2b46f','#8de8c5','#46c6b0','#299698','#206582']:['#f2b46f','#8de8c5','#46c6b0'];
- let shapes=data.arena.map(b=>{
- let r=game().t.find(x=>x.section===b.section),fill=r.paid/(r.capacity-r.comps),i=mode==='sales'||mini?[.45,.55,.65,.75].filter(v=>fill>=v).length:['Discount','Promote','Hold'].indexOf(r.pick.action),is=r.section===active;
- let tip='Section '+r.section+' · '+r.pick.action+'<br>'+pct(fill)+' sold · '+r.remaining+' open<br>'+gain(r.pick.base)+' vs hold';
- return `<g role="button" aria-label="Section ${r.section}, ${pct(fill)} sold, ${r.pick.action}" tabindex="0" class="block" onclick="select(${r.section})" onkeydown="if(event.key==='Enter')select(${r.section})" onpointermove="hint(event,'${tip}')" onpointerleave="hide()"><polygon points="${b.points.map(p=>p.join(',')).join(' ')}" fill="${pal[i]||'#8499a4'}" stroke="${is?'#fff':'#082b3b'}" stroke-width="${is?5:2}"/><text x="${b.xy[0]}" y="${b.xy[1]+5}" font-size="${mini?18:14}" font-weight="700" text-anchor="middle" fill="${i<3?'#062f36':'#fff'}">${r.section}</text></g>`
- }).join('');
- let court='<rect x="186" y="139" width="228" height="122" rx="5" fill="#173d4a" stroke="#74abb3"/><g fill="none" stroke="#83b4bc" stroke-width="1.5"><path d="M300 139V261"/><circle cx="300" cy="200" r="17"/>';
- for(let flip of [false,true])court+='<g transform="'+(flip?'translate(600 0) scale(-1 1)':'')+'"><path d="M186 148H218A55 55 0 0 1 218 252H186M186 180H231V220H186M195 193V207"/><circle cx="231" cy="200" r="15"/><circle cx="200" cy="200" r="4" fill="#83f0cb"/></g>';
- return '<div class="map"><svg class="court" viewBox="0 0 600 400" role="group" aria-label="Illustrative arena showing sell-through or actions. Choose a section.">'+shapes+court+'</g></svg>'+legend(pal.map((v,i)=>[v,(pal.length===5?['<45%','45–55%','55–65%','65–75%','75%+']:['Discount','Promote','Hold'])[i]]))+'</div>';
+let page = 0,
+  gid = 74,
+  sec = 211,
+  off = 10,
+  resp = 100,
+  mode = "sales",
+  sort = "room";
+const vs = (g) => "CHI vs " + g.opp,
+  game = () => games.find((g) => g.id == gid),
+  current = () => game().t.find((r) => r.section == sec);
+function go(i) {
+  page = i;
+  render();
+  window.scrollTo(0, 0);
 }
-function hint(e,txt){let n=el('.tip');n.innerHTML=txt;n.hidden=false;n.style.left=Math.max(4,Math.min(e.clientX+12,innerWidth-n.offsetWidth-6))+'px';n.style.top=Math.min(e.clientY+12,innerHeight-n.offsetHeight-5)+'px'}
-function hide(){el('.tip').hidden=true}
-function curve(g){
- const a=data.pace.filter(x=>x[0]===g.id),x=i=>55+i*89,y=v=>205-176*v/16000;
- let svg='<svg class="chart" viewBox="0 0 525 238" role="img" aria-label="Cumulative paid bookings at six cutoffs against peer mean"><defs><linearGradient id="shade" x2="0" y2="1"><stop stop-color="#10baa5" stop-opacity=".24"/><stop offset="1" stop-color="#10baa5" stop-opacity=".02"/></linearGradient></defs>';
- for(let t=0;t<=16000;t+=4000)svg+=`<path d="M55 ${y(t)}H500" stroke="#dce6e6"/><text x="40" y="${y(t)+4}" font-size="12" text-anchor="end" fill="#516a73">${t/1000}k</text>`;
- for(let k of [2,3]){
- let d=a.map((r,i)=>(i?'L':'M')+x(i)+' '+y(r[k])).join(' ');
- if(k===2)svg+='<path d="'+d+'L500 205H55Z" fill="url(#shade)"/>';
- svg+=`<path d="${d}" fill="none" stroke="${k===2?'#007765':'#8499b0'}" stroke-width="3" stroke-dasharray="${k===2?'none':'6 5'}"/>`;
- }
- a.forEach((r,i)=>{svg+=`<text x="${x(i)}" y="228" font-size="12" fill="#516a73" text-anchor="middle">D−${r[1]}</text><circle cx="${x(i)}" cy="${y(r[2])}" r="4.5" stroke="white" stroke-width="2" fill="#007765"/><rect x="${x(i)-20}" y="10" width="40" height="197" fill="transparent" onpointermove="hint(event,'D−${r[1]} · ${num(r[2])} paid<br>Peers · ${num(r[3])}')" onpointerleave="hide()"/>`});
- let diff=g.paid-a[5][3];
- return `<div class="flex split"><h2>Booking pace</h2><b class="${diff>=0?'pos':'neg'}">${num(Math.abs(diff))} seats ${diff>=0?'ahead':'behind'}</b></div><p class="sub">Paid tickets by days to tipoff · cumulative</p>${svg}</svg>${legend([['#007765',vs(g)],['#8499b0',a[0][4]+' prior comparable games']])}`
+function changeGame(id, open = false) {
+  gid = +id;
+  sec = game().top.section;
+  if (open) go(1);
+  else render();
 }
-function overview(g){
- let t=g.top,b=t.pick,cut=b.action==='Discount',title=cut?'Test a 10% discount':b.action==='Promote'?'Promote at full price':'Hold the current price';
- let desc=b.action==='Hold'?'No intervention clears both the price floor and the downside test.':`At ${cash(b.ask)}, the section needs ${b.need} extra orders to break even. The base scenario adds ${b.orders-t.gross}, worth <b style="color:#83f0cb">${gain(b.base)}</b> after refunds and spend.`;
- return `<section class="hero"><article><div class="eyebrow">Top section opportunity &nbsp; / &nbsp; ${t.deck} bowl</div><h2>${title} in Section ${t.section}</h2><p>${desc}</p><div class="tools"><button class="go" onclick="off=10;resp=100;select(${t.section},2)">Test the offer &nbsp; →</button><button class="secondary" onclick="select(${t.section})">Explore seating</button></div><div class="caseLabel">Default assumptions · projected impact only</div></article><div>${arena(t.section,true)}</div></section>
- <div class="grid kpis">${kpi('Ticket revenue',usd(g.net),'Booked through D−7')}${kpi('Paid sell-through',pct(g.paid/g.seats),num(g.paid)+' of '+num(g.seats)+' sellable')}${kpi('Open seats',num(g.room),num(g.seats-g.end)+' projected unsold at tipoff')}${kpi('Projected net gain',gain(g.delta),'vs hold · independent sections')}</div>
- <div class="grid duo"><section class="card">${curve(g)}</section><section class="card"><div class="flex split"><h2>Games to review</h2><select class="mini" aria-label="Rank games" onchange="sort=this.value;render()">${option('room',sort,'Most unsold at tipoff')}${option('delta',sort,'Highest potential gain')}</select></div><p class="sub">28 historical games · select a matchup for section detail</p><div class="tablebox"><table><thead><tr><th>Opponent</th><th>Date</th><th>Est. unsold</th><th>Net gain</th></tr></thead><tbody>${games.slice().sort((a,b)=>sort==='room'?(b.seats-b.end)-(a.seats-a.end):b.delta-a.delta).map(h=>`<tr class="${h.id==gid?'selected':''}"><td><button class="link" onclick="changeGame(${h.id},true)">vs ${h.opp} →</button></td><td>${date(h.date)}</td><td>${num(h.seats-h.end)}</td><td class="pos">${gain(h.delta)}</td></tr>`).join('')}</tbody></table></div></section></div>`
+function reset() {
+  gid = 74;
+  sec = 211;
+  off = 10;
+  resp = 100;
+  mode = "sales";
+  sort = "room";
+  go(0);
 }
-function explorer(g){
- let r=current(),best=r.pick;
- return `<div class="grid arenaCols"><section class="card dark"><div class="flex split"><h2>Section map</h2><select aria-label="Color sections by" class="mini" style="color:var(--ink)" onchange="mode=this.value;render()">${option('sales',mode,'Paid sell-through')}${option('action',mode,'Default action')}</select></div><p class="sub">Illustrative arena · select a block to inspect its inventory</p>${arena(sec)}</section>
- <section class="card"><div class="flex split"><h2>Section ${sec}</h2><span class="chip">${r.deck} bowl</span></div><div class="bigrange"><div class="flex split"><b>${pct(r.paid/(r.capacity-r.comps))} sold</b><small>${r.paid} paid · ${r.comps} comp</small></div><div class="bar"><span style="width:${pct(r.paid/(r.capacity-r.comps))}"></span></div></div>
- ${row('Open seats',r.remaining)}${row('Net paid since D−14',(r.pace>0?'+':'')+r.pace)}${row('Average paid price',r.paid?cash(r.net_sales/r.paid):'—')}${row('Forecast orders at list',r.gross)}${row('Protected floor',cash(r.floor_price))}<div class="note space"><b>${best.action} · ${gain(best.base)} vs hold</b><br>Default scenario at D−7. Change assumptions in the simulator.</div><button class="go space" onclick="off=10;resp=100;go(2)">Compare actions &nbsp; →</button></section></div>
- <section class="card space"><h2>All 24 sections</h2><div class="tablebox"><table><thead><tr><th>Section</th><th>Sold</th><th>Open</th><th>List</th><th>Default action</th><th>Gain</th></tr></thead><tbody>${g.t.map(x=>`<tr class="${x.section==sec?'selected':''}"><td><button class="link" onclick="select(${x.section})">${x.section}</button></td><td>${pct(x.paid/(x.capacity-x.comps))}</td><td>${x.remaining}</td><td>${usd(x.price)}</td><td>${x.pick.action}</td><td>${gain(x.pick.base)}</td></tr>`).join('')}</tbody></table></div></section>`
+function select(s, p = 1) {
+  sec = +s;
+  go(p);
 }
-function simulate(){
- const r=current(),{best:b,q}=compare(r,off,resp),d=q[2],p=q[1];
- let why=b.action==='Hold'?'No alternative improves the base case while protecting downside and respecting inventory and price limits.':`At ${cash(b.ask)}, the selected action needs ${b.need} additional orders. The base case adds ${b.orders-r.gross} versus holding at ${usd(r.price)}.`;
- el('#choice').innerHTML=`<div class="eyebrow">Recommended for testing · Section ${sec}</div><h2 class="decision">${b.action==='Discount'?'Test '+off+'% off':b.action==='Hold'?'Hold the list price':'Promote at full price'}</h2><p class="sub">${why}</p><div class="grid scenarios space">${['low','base','high'].map((k,i)=>`<div><small>${['Half response','Base gain','1.5× response'][i]}</small><b class="${i===1?'accent':''}">${gain(b[k])}</b></div>`).join('')}</div><div class="caseLabel">Change in net ticket cash vs hold · final week only</div>`;
- el('#offers').innerHTML=`<div class="tablebox"><table><thead><tr><th>Action</th><th>Price</th><th>Orders</th><th>Net</th><th>Gain</th><th>Rule</th></tr></thead><tbody>${q.map(x=>`<tr class="${x===b?'selected':''}"><td>${x.action}</td><td>${cash(x.ask)}</td><td>${x.orders}</td><td>${usd(x.net)}</td><td class="${x.base>=0?'pos':'neg'}">${gain(x.base)}</td><td>${x.reason!='Eligible'?x.reason:x===b?'Selected':x.low<0?'Downside':'Allowed'}</td></tr>`).join('')}</tbody></table></div>
+const option = (v, s, x) =>
+  '<option value="' + v + '" ' + (v == s ? "selected" : "") + ">" + x + "</option>";
+const kpi = (a, b, c) =>
+  '<div class="kpi"><b>' + a + "</b><strong>" + b + "</strong><small>" + c + "</small></div>";
+const row = (a, b) => '<div class="row"><span>' + a + "</span><b>" + b + "</b></div>";
+const legend = (a) =>
+  '<div class="legend">' +
+  a
+    .map(
+      ([col, txt]) => '<span class="leg"><i class="dot" style="--c:' + col + '"></i>' + txt + "</span>",
+    )
+    .join("") +
+  "</div>";
+function arena(active, mini = false) {
+  let pal =
+    mode === "sales" || mini
+      ? ["#f2b46f", "#8de8c5", "#46c6b0", "#299698", "#206582"]
+      : ["#f2b46f", "#8de8c5", "#46c6b0"];
+  let shapes = data.arena
+    .map((b) => {
+      let r = game().t.find((x) => x.section === b.section),
+        fill = r.paid / (r.capacity - r.comps),
+        i =
+          mode === "sales" || mini
+            ? [0.45, 0.55, 0.65, 0.75].filter((v) => fill >= v).length
+            : ["Discount", "Promote", "Hold"].indexOf(r.pick.action),
+        is = r.section === active;
+      let tip =
+        "Section " +
+        r.section +
+        " · " +
+        r.pick.action +
+        "<br>" +
+        pct(fill) +
+        " sold · " +
+        r.remaining +
+        " open<br>" +
+        gain(r.pick.base) +
+        " vs hold";
+      return `<g role="button" aria-label="Section ${r.section}, ${pct(fill)} sold, ${r.pick.action}" tabindex="0" class="block" onclick="select(${r.section})" onkeydown="if(event.key==='Enter')select(${r.section})" onpointermove="hint(event,'${tip}')" onpointerleave="hide()"><polygon points="${b.points.map((p) => p.join(",")).join(" ")}" fill="${pal[i] || "#8499a4"}" stroke="${is ? "#fff" : "#082b3b"}" stroke-width="${is ? 5 : 2}"/><text x="${b.xy[0]}" y="${b.xy[1] + 5}" font-size="${mini ? 18 : 14}" font-weight="700" text-anchor="middle" fill="${i < 3 ? "#062f36" : "#fff"}">${r.section}</text></g>`;
+    })
+    .join("");
+  let court =
+    '<rect x="186" y="139" width="228" height="122" rx="5" fill="#173d4a" stroke="#74abb3"/><g fill="none" stroke="#83b4bc" stroke-width="1.5"><path d="M300 139V261"/><circle cx="300" cy="200" r="17"/>';
+  for (let flip of [false, true])
+    court +=
+      '<g transform="' +
+      (flip ? "translate(600 0) scale(-1 1)" : "") +
+      '"><path d="M186 148H218A55 55 0 0 1 218 252H186M186 180H231V220H186M195 193V207"/><circle cx="231" cy="200" r="15"/><circle cx="200" cy="200" r="4" fill="#83f0cb"/></g>';
+  return (
+    '<div class="map"><svg class="court" viewBox="0 0 600 400" role="group" aria-label="Illustrative arena showing sell-through or actions. Choose a section.">' +
+    shapes +
+    court +
+    "</g></svg>" +
+    legend(
+      pal.map((v, i) => [
+        v,
+        (pal.length === 5
+          ? ["<45%", "45–55%", "55–65%", "65–75%", "75%+"]
+          : ["Discount", "Promote", "Hold"])[i],
+      ]),
+    ) +
+    "</div>"
+  );
+}
+function hint(e, txt) {
+  let n = el(".tip");
+  n.innerHTML = txt;
+  n.hidden = false;
+  n.style.left = Math.max(4, Math.min(e.clientX + 12, innerWidth - n.offsetWidth - 6)) + "px";
+  n.style.top = Math.min(e.clientY + 12, innerHeight - n.offsetHeight - 5) + "px";
+}
+function hide() {
+  el(".tip").hidden = true;
+}
+function curve(g) {
+  const a = data.pace.filter((x) => x[0] === g.id),
+    x = (i) => 55 + i * 89,
+    y = (v) => 205 - (176 * v) / 16000;
+  let svg =
+    '<svg class="chart" viewBox="0 0 525 238" role="img" aria-label="Cumulative paid bookings at six cutoffs against peer mean"><defs><linearGradient id="shade" x2="0" y2="1"><stop stop-color="#10baa5" stop-opacity=".24"/><stop offset="1" stop-color="#10baa5" stop-opacity=".02"/></linearGradient></defs>';
+  for (let t = 0; t <= 16000; t += 4000)
+    svg += `<path d="M55 ${y(t)}H500" stroke="#dce6e6"/><text x="40" y="${y(t) + 4}" font-size="12" text-anchor="end" fill="#516a73">${t / 1000}k</text>`;
+  for (let k of [2, 3]) {
+    let d = a.map((r, i) => (i ? "L" : "M") + x(i) + " " + y(r[k])).join(" ");
+    if (k === 2) svg += '<path d="' + d + 'L500 205H55Z" fill="url(#shade)"/>';
+    svg += `<path d="${d}" fill="none" stroke="${k === 2 ? "#007765" : "#8499b0"}" stroke-width="3" stroke-dasharray="${k === 2 ? "none" : "6 5"}"/>`;
+  }
+  a.forEach((r, i) => {
+    svg += `<text x="${x(i)}" y="228" font-size="12" fill="#516a73" text-anchor="middle">D−${r[1]}</text><circle cx="${x(i)}" cy="${y(r[2])}" r="4.5" stroke="white" stroke-width="2" fill="#007765"/><rect x="${x(i) - 20}" y="10" width="40" height="197" fill="transparent" onpointermove="hint(event,'D−${r[1]} · ${num(r[2])} paid<br>Peers · ${num(r[3])}')" onpointerleave="hide()"/>`;
+  });
+  let diff = g.paid - a[5][3];
+  return `<div class="flex split"><h2>Booking pace</h2><b class="${diff >= 0 ? "pos" : "neg"}">${num(Math.abs(diff))} seats ${diff >= 0 ? "ahead" : "behind"}</b></div><p class="sub">Paid tickets by days to tipoff · cumulative</p>${svg}</svg>${legend(
+    [
+      ["#007765", vs(g)],
+      ["#8499b0", a[0][4] + " prior comparable games"],
+    ],
+  )}`;
+}
+function overview(g) {
+  let t = g.top,
+    b = t.pick,
+    cut = b.action === "Discount",
+    title = cut
+      ? "Test a 10% discount"
+      : b.action === "Promote"
+        ? "Promote at full price"
+        : "Hold the current price";
+  let desc =
+    b.action === "Hold"
+      ? "No intervention clears both the price floor and the downside test."
+      : `At ${cash(b.ask)}, the section needs ${b.need} extra orders to break even. The base scenario adds ${b.orders - t.gross}, worth <b style="color:#83f0cb">${gain(b.base)}</b> after refunds and spend.`;
+  return `<section class="hero"><article><div class="eyebrow">Top section opportunity &nbsp; / &nbsp; ${t.deck} bowl</div><h2>${title} in Section ${t.section}</h2><p>${desc}</p><div class="tools"><button class="go" onclick="off=10;resp=100;select(${t.section},2)">Test the offer &nbsp; →</button><button class="secondary" onclick="select(${t.section})">Explore seating</button></div><div class="caseLabel">Default assumptions · projected impact only</div></article><div>${arena(t.section, true)}</div></section>
+ <div class="grid kpis">${kpi("Ticket revenue", usd(g.net), "Booked through D−7")}${kpi("Paid sell-through", pct(g.paid / g.seats), num(g.paid) + " of " + num(g.seats) + " sellable")}${kpi("Open seats", num(g.room), num(g.seats - g.end) + " projected unsold at tipoff")}${kpi("Projected net gain", gain(g.delta), "vs hold · independent sections")}</div>
+ <div class="grid duo"><section class="card">${curve(g)}</section><section class="card"><div class="flex split"><h2>Games to review</h2><select class="mini" aria-label="Rank games" onchange="sort=this.value;render()">${option("room", sort, "Most unsold at tipoff")}${option("delta", sort, "Highest potential gain")}</select></div><p class="sub">28 historical games · select a matchup for section detail</p><div class="tablebox"><table><thead><tr><th>Opponent</th><th>Date</th><th>Est. unsold</th><th>Net gain</th></tr></thead><tbody>${games
+   .slice()
+   .sort((a, b) => (sort === "room" ? b.seats - b.end - (a.seats - a.end) : b.delta - a.delta))
+   .map(
+     (h) =>
+       `<tr class="${h.id == gid ? "selected" : ""}"><td><button class="link" onclick="changeGame(${h.id},true)">vs ${h.opp} →</button></td><td>${date(h.date)}</td><td>${num(h.seats - h.end)}</td><td class="pos">${gain(h.delta)}</td></tr>`,
+   )
+   .join("")}</tbody></table></div></section></div>`;
+}
+function explorer(g) {
+  let r = current(),
+    best = r.pick;
+  return `<div class="grid arenaCols"><section class="card dark"><div class="flex split"><h2>Section map</h2><select aria-label="Color sections by" class="mini" style="color:var(--ink)" onchange="mode=this.value;render()">${option("sales", mode, "Paid sell-through")}${option("action", mode, "Default action")}</select></div><p class="sub">Illustrative arena · select a block to inspect its inventory</p>${arena(sec)}</section>
+ <section class="card"><div class="flex split"><h2>Section ${sec}</h2><span class="chip">${r.deck} bowl</span></div><div class="bigrange"><div class="flex split"><b>${pct(r.paid / (r.capacity - r.comps))} sold</b><small>${r.paid} paid · ${r.comps} comp</small></div><div class="bar"><span style="width:${pct(r.paid / (r.capacity - r.comps))}"></span></div></div>
+ ${row("Open seats", r.remaining)}${row("Net paid since D−14", (r.pace > 0 ? "+" : "") + r.pace)}${row("Average paid price", r.paid ? cash(r.net_sales / r.paid) : "—")}${row("Forecast orders at list", r.gross)}${row("Protected floor", cash(r.floor_price))}<div class="note space"><b>${best.action} · ${gain(best.base)} vs hold</b><br>Default scenario at D−7. Change assumptions in the simulator.</div><button class="go space" onclick="off=10;resp=100;go(2)">Compare actions &nbsp; →</button></section></div>
+ <section class="card space"><h2>All 24 sections</h2><div class="tablebox"><table><thead><tr><th>Section</th><th>Sold</th><th>Open</th><th>List</th><th>Default action</th><th>Gain</th></tr></thead><tbody>${g.t.map((x) => `<tr class="${x.section == sec ? "selected" : ""}"><td><button class="link" onclick="select(${x.section})">${x.section}</button></td><td>${pct(x.paid / (x.capacity - x.comps))}</td><td>${x.remaining}</td><td>${usd(x.price)}</td><td>${x.pick.action}</td><td>${gain(x.pick.base)}</td></tr>`).join("")}</tbody></table></div></section>`;
+}
+function simulate() {
+  const r = current(),
+    { best: b, q } = compare(r, off, resp),
+    d = q[2],
+    p = q[1];
+  let why =
+    b.action === "Hold"
+      ? "No alternative improves the base case while protecting downside and respecting inventory and price limits."
+      : `At ${cash(b.ask)}, the selected action needs ${b.need} additional orders. The base case adds ${b.orders - r.gross} versus holding at ${usd(r.price)}.`;
+  el("#choice").innerHTML =
+    `<div class="eyebrow">Recommended for testing · Section ${sec}</div><h2 class="decision">${b.action === "Discount" ? "Test " + off + "% off" : b.action === "Hold" ? "Hold the list price" : "Promote at full price"}</h2><p class="sub">${why}</p><div class="grid scenarios space">${["low", "base", "high"].map((k, i) => `<div><small>${["Half response", "Base gain", "1.5× response"][i]}</small><b class="${i === 1 ? "accent" : ""}">${gain(b[k])}</b></div>`).join("")}</div><div class="caseLabel">Change in net ticket cash vs hold · final week only</div>`;
+  el("#offers").innerHTML =
+    `<div class="tablebox"><table><thead><tr><th>Action</th><th>Price</th><th>Orders</th><th>Net</th><th>Gain</th><th>Rule</th></tr></thead><tbody>${q.map((x) => `<tr class="${x === b ? "selected" : ""}"><td>${x.action}</td><td>${cash(x.ask)}</td><td>${x.orders}</td><td>${usd(x.net)}</td><td class="${x.base >= 0 ? "pos" : "neg"}">${gain(x.base)}</td><td>${x.reason != "Eligible" ? x.reason : x === b ? "Selected" : x.low < 0 ? "Downside" : "Allowed"}</td></tr>`).join("")}</tbody></table></div>
  <p class="sub">Blocked offers are shown for comparison only. Net includes a 2.5% refund allowance and campaign spend.</p>`;
- el('#offers').querySelectorAll('td').forEach((td,i)=>td.dataset.t=['Action','Price','Orders','Net','Gain','Rule'][i%6]);
- el('#stress').innerHTML=`<div class="eyebrow">Discount check</div><h2>${d.reason==='Below floor'?'Offer falls below the protected floor':d.reason!=='Eligible'?'Insufficient inventory for break-even':d.need+' additional orders needed'}</h2>
- <div class="grid scenarios space">${[['Required total',r.gross+d.need],['Open seats',r.remaining],['Base orders',d.orders]].map(a=>`<div style="background:#edf5f4"><small>${a[0]}</small><b>${a[1]}</b></div>`).join('')}</div>
- <div class="space"><div class="flex split tiny"><b>Discount orders vs inventory</b><span>Break-even at ${r.gross+d.need}</span></div>
-<div style="position:relative;margin:10px 0 15px;background:#e0e9ec;height:14px;border-radius:4px;"><div style="width:${100*d.orders/(r.remaining||1)}%;height:100%;background:#0a8673;border-radius:4px"></div><span style="position:absolute;height:100%;width:${100*r.gross/(r.remaining||1)}%;left:0;top:0;background:#163e52;border-radius:4px 0 0 4px"></span>${r.gross+d.need<=r.remaining?'<span style="position:absolute;top:-5px;height:24px;width:3px;background:#c45515;left:'+100*(r.gross+d.need)/(r.remaining||1)+'%"></span>':''}</div>
-${legend([['#163e52','Hold orders'],['#0a8673','Added orders'],['#c45515','Break-even']])}</div><p class="note space">With zero demand response, this discount costs <b>${usd((r.price-d.ask)*r.gross*.975+d.cost)}</b> in foregone yield and spend. ${d.reason==='Below floor'?'The offer must be at least '+cash(r.floor_price)+'.':'At half the assumed response its net change is '+gain(d.low)+'.'}</p>`;
- el('#offVal').textContent=off+'%';el('#respVal').textContent=resp+'%';
- el('#assumptions').textContent='Assumed order lift before capacity limits: '+(7*resp/100).toFixed(1)+'% for promotion and '+(2.5*off*resp/100).toFixed(1)+'% for discount.';
+  el("#offers")
+    .querySelectorAll("td")
+    .forEach((td, i) => (td.dataset.t = ["Action", "Price", "Orders", "Net", "Gain", "Rule"][i % 6]));
+  el("#stress").innerHTML =
+    `<div class="eyebrow">Discount check</div><h2>${d.reason === "Below floor" ? "Offer falls below the protected floor" : d.reason !== "Eligible" ? "Insufficient inventory for break-even" : d.need + " additional orders needed"}</h2>
+ <div class="grid scenarios space">${[
+   ["Required total", r.gross + d.need],
+   ["Open seats", r.remaining],
+   ["Base orders", d.orders],
+ ]
+   .map((a) => `<div style="background:#edf5f4"><small>${a[0]}</small><b>${a[1]}</b></div>`)
+   .join("")}</div>
+ <div class="space"><div class="flex split tiny"><b>Discount orders vs inventory</b><span>Break-even at ${r.gross + d.need}</span></div>
+<div style="position:relative;margin:10px 0 15px;background:#e0e9ec;height:14px;border-radius:4px;"><div style="width:${(100 * d.orders) / (r.remaining || 1)}%;height:100%;background:#0a8673;border-radius:4px"></div><span style="position:absolute;height:100%;width:${(100 * r.gross) / (r.remaining || 1)}%;left:0;top:0;background:#163e52;border-radius:4px 0 0 4px"></span>${r.gross + d.need <= r.remaining ? '<span style="position:absolute;top:-5px;height:24px;width:3px;background:#c45515;left:' + (100 * (r.gross + d.need)) / (r.remaining || 1) + '%"></span>' : ""}</div>
+${legend([
+  ["#163e52", "Hold orders"],
+  ["#0a8673", "Added orders"],
+  ["#c45515", "Break-even"],
+])}</div><p class="note space">With zero demand response, this discount costs <b>${usd((r.price - d.ask) * r.gross * 0.975 + d.cost)}</b> in foregone yield and spend. ${d.reason === "Below floor" ? "The offer must be at least " + cash(r.floor_price) + "." : "At half the assumed response its net change is " + gain(d.low) + "."}</p>`;
+  el("#offVal").textContent = off + "%";
+  el("#respVal").textContent = resp + "%";
+  el("#assumptions").textContent =
+    "Assumed order lift before capacity limits: " +
+    ((7 * resp) / 100).toFixed(1) +
+    "% for promotion and " +
+    ((2.5 * off * resp) / 100).toFixed(1) +
+    "% for discount.";
 }
-function simulator(g){
- let r=current();
- return `<div class="grid simCols"><section class="card"><div class="flex split"><h2>Offer settings</h2><button class="mini" onclick="off=10;resp=100;render()">Defaults</button></div>
- ${row('Section '+sec+' · '+r.deck+' bowl',r.remaining+' open')}${row('List price / floor',usd(r.price)+' / '+usd(r.floor_price))}${row('Orders if we hold',r.gross)}
+function simulator(g) {
+  let r = current();
+  return `<div class="grid simCols"><section class="card"><div class="flex split"><h2>Offer settings</h2><button class="mini" onclick="off=10;resp=100;render()">Defaults</button></div>
+ ${row("Section " + sec + " · " + r.deck + " bowl", r.remaining + " open")}${row("List price / floor", usd(r.price) + " / " + usd(r.floor_price))}${row("Orders if we hold", r.gross)}
  <div class="range"><label for="off">Discount <output id="offVal"></output></label><input type="range" id="off" min="0" max="20" step="1" value="${off}" oninput="off=+this.value;simulate()"><div class="flex split"><small>0%</small><small>20%</small></div></div>
  <div class="range"><label for="resp">Demand response scale <output id="respVal"></output></label><input type="range" id="resp" min="0" max="200" step="5" value="${resp}" oninput="resp=+this.value;simulate()"><div class="flex split"><small>No lift</small><small>2× default</small></div></div>
  <p id="assumptions" class="note"></p><p class="sub">Costs per section · $180 outreach or $50 discount campaign. Responses are assumptions.</p>
- <button class="link space" onclick="go(1)">← Section map</button></section><div class="grid"><section class="card dark" aria-live="polite" id="choice"></section><section class="card"><h2>Action comparison</h2><div id="offers"></div></section><section class="card" id="stress"></section></div></div>`
+ <button class="link space" onclick="go(1)">← Section map</button></section><div class="grid"><section class="card dark" aria-live="polite" id="choice"></section><section class="card"><h2>Action comparison</h2><div id="offers"></div></section><section class="card" id="stress"></section></div></div>`;
 }
-function render(){
- hide();let g=game();
- el('#nav').innerHTML=['Overview','Section map','Pricing simulator'].map((s,i)=>`<button aria-pressed="${i===page}" class="${i===page?'active':''}" onclick="go(${i})">${s}</button>`).join('');
- el('#main').innerHTML=`<div class="title"><div><div class="eyebrow">Chicago &nbsp; / &nbsp; Ticket revenue lab &nbsp; / &nbsp; D−7 replay</div><h1>${[vs(g)+' · '+date(g.date),'Seating intelligence','Pricing simulator'][page]}</h1><p class="sub">Cutoff ${date(g.date,-7)} · ${page?'Section '+sec+' · ':''}Historical matchup, fictional ticket data</p></div>
- <div class="controls"><select aria-label="Select game" onchange="changeGame(this.value)">${games.map(t=>option(t.id,gid,date(t.date)+' · vs '+t.opp)).join('')}</select>${page?`<select aria-label="Select section" onchange="sec=+this.value;render()">${g.t.map(r=>option(r.section,sec,'Sec '+r.section)).join('')}</select>`:''}<button class="plain" onclick="reset()">↺ Reset</button></div></div>
- ${[overview,explorer,simulator][page](g)}
+function render() {
+  hide();
+  let g = game();
+  el("#nav").innerHTML = ["Overview", "Section map", "Pricing simulator"]
+    .map(
+      (s, i) =>
+        `<button aria-pressed="${i === page}" class="${i === page ? "active" : ""}" onclick="go(${i})">${s}</button>`,
+    )
+    .join("");
+  el("#main").innerHTML =
+    `<div class="title"><div><div class="eyebrow">Chicago &nbsp; / &nbsp; Ticket revenue lab &nbsp; / &nbsp; D−7 replay</div><h1>${[vs(g) + " · " + date(g.date), "Seating intelligence", "Pricing simulator"][page]}</h1><p class="sub">Cutoff ${date(g.date, -7)} · ${page ? "Section " + sec + " · " : ""}Historical matchup, fictional ticket data</p></div>
+ <div class="controls"><select aria-label="Select game" onchange="changeGame(this.value)">${games.map((t) => option(t.id, gid, date(t.date) + " · vs " + t.opp)).join("")}</select>${page ? `<select aria-label="Select section" onchange="sec=+this.value;render()">${g.t.map((r) => option(r.section, sec, "Sec " + r.section)).join("")}</select>` : ""}<button class="plain" onclick="reset()">↺ Reset</button></div></div>
+ ${[overview, explorer, simulator][page](g)}
  <footer class="flex split"><span>Independent case study · Abhinav Sharma</span><span>All financial figures are simulated in USD · <button class="link" onclick="document.querySelector('dialog').showModal()">Method & assumptions</button></span></footer>`;
- if(page===2)simulate()
+  if (page === 2) simulate();
 }
-render()
+render();
 </script></html>
