@@ -25,7 +25,7 @@ The largest projected inventory gap belongs to the Utah matchup. The largest con
 - Python and DuckDB reconcile 13,776 inventory snapshots to 1,032,649 synthetic issues. Deduplicating entry scans removes 5,574 repeats without changing revenue.
 - All sections of each game stay together. Train on 41 games and select on 13. Refit on 54 before the final 28 games. Mean absolute error in final paid tickets per section was **21.18** for the random forest and **43.74** for the historical booking curve across 672 test observations. See the [audit](docs/audit.json).
 - The model forecasts baseline demand. Response to a campaign is an assumption. Recommendations reject price-floor breaches, infeasible volumes, negative half-response gains and nonpositive default gains. Sections are evaluated independently. Shared budgets and buyers moving between sections could reduce the total.
-- The [acceptance record](docs/UAT.md) distinguishes automated tests from business sign-off. All three Tableau views are public. The HTML version links selections between views and provides the complete slider grid. Power BI is pending.
+- The [acceptance record](docs/UAT.md) distinguishes automated tests from business sign-off. All three Tableau views are public. The HTML version links selections between views and provides the complete slider grid. The [Power BI starter kit](dashboard/powerbi) includes DAX, a theme and a data export script. A native Power BI report has not been built or tested.
 
 ## Reproduce locally
 
@@ -49,11 +49,14 @@ The four BI extracts use about 150 MB. The comparison script was tested with Nod
 ```bash
 python dashboard/tableau/extracts.py
 python dashboard/tableau/web.py
+python dashboard/powerbi/export.py
 node tests/check_grid.mjs
 python -m pip install -r requirements-preview.txt
 python -m playwright install chromium
 python preview.py
 ```
+
+The Power BI export creates `outputs/GateSeven_PowerBI.zip` with both data tables and the [build instructions](dashboard/powerbi/START-HERE.txt). The larger table contains 1,735,776 rows. Load it directly into Power BI Desktop.
 
 ## Reference
 
@@ -63,4 +66,4 @@ python preview.py
 | Where did the data come from? | [Sources, assumptions and data model](docs/SOURCES.md) and [sample records](data/sample) |
 | How are the numbers calculated? | [Metric register](METRICS.csv), [snapshots](sql/snapshots.sql), [forecast](src/forecast.py), [pricing](src/pricing.py) and [independent SQL check](sql/verify.sql) |
 | How can the dashboard be reproduced in Tableau? | [Authoring kit and verification steps](dashboard/tableau/README.md) |
-| How can I present the project? | [Walkthrough and interview notes](INTERVIEW_QA.md) and [project status](PROJECT_STATUS.md) |
+| How can I explain the decision? | [Walkthrough and model questions](INTERVIEW_QA.md) and [project status](PROJECT_STATUS.md) |

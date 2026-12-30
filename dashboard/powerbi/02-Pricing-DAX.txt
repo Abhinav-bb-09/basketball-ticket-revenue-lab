@@ -1,0 +1,28 @@
+DEFINE
+    MEASURE 'Offers'[One Scenario] =
+        HASONEVALUE('Seats'[GameSectionKey]) &&
+        HASONEVALUE('Offers'[MarkdownPct]) &&
+        HASONEVALUE('Offers'[ResponsePct])
+    MEASURE 'Offers'[Recommendation] =
+        IF([One Scenario],
+            CALCULATE(SELECTEDVALUE('Offers'[Strategy]), REMOVEFILTERS('Offers'[Strategy]), 'Offers'[WinFlag] = 1),
+            "Select one game, section, markdown and response")
+    MEASURE 'Offers'[Winning Gain] =
+        IF([One Scenario],
+            CALCULATE(SELECTEDVALUE('Offers'[Gain]), REMOVEFILTERS('Offers'[Strategy]), 'Offers'[WinFlag] = 1))
+    MEASURE 'Offers'[Offer USD] = IF([One Scenario], SELECTEDVALUE('Offers'[OfferPrice]))
+    MEASURE 'Offers'[Projected Orders] = IF([One Scenario], SELECTEDVALUE('Offers'[Orders]))
+    MEASURE 'Offers'[Extra Orders Needed] = IF([One Scenario], SELECTEDVALUE('Offers'[ExtraNeeded]))
+    MEASURE 'Offers'[Net USD] = IF([One Scenario], SELECTEDVALUE('Offers'[NetCash]))
+    MEASURE 'Offers'[Gain vs Hold] = IF([One Scenario], SELECTEDVALUE('Offers'[Gain]))
+    MEASURE 'Offers'[Low Case] = IF([One Scenario], SELECTEDVALUE('Offers'[LowGain]))
+    MEASURE 'Offers'[High Case] = IF([One Scenario], SELECTEDVALUE('Offers'[HighGain]))
+    MEASURE 'Offers'[Decision] =
+        IF([One Scenario] && HASONEVALUE('Offers'[Strategy]),
+            IF(SELECTEDVALUE('Offers'[WinFlag]) = 1, "PICK", SELECTEDVALUE('Offers'[Policy])))
+EVALUATE
+    CALCULATETABLE(
+        ROW("Rows", COUNTROWS('Offers'), "Pick", [Recommendation], "Gain", [Winning Gain]),
+        'Seats'[GameID] = 74, 'Seats'[Section] = 211,
+        'Offers'[MarkdownPct] = 10, 'Offers'[ResponsePct] = 100
+    )
