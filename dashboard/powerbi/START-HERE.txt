@@ -32,7 +32,7 @@ If a measure already exists, edit the existing definition or skip it in manual e
 Use Measure tools to format Paid Sell Through as Percentage with one decimal.
 Format dollar measures as USD and counts as whole numbers with thousands separators.
 Use display units None to read exact values. The all-games check is 672 rows, 28 games,
-$30,297,418 booked, 81,822 open, $593,298.18 projected gain and Inventory Check 0.
+$24,770,847 booked, 167,748 open, $593,298.18 projected gain and Inventory Check 0.
 Paid sell-through divides paid tickets by capacity minus comps. Never average section rates.
 
 03   BUILD THE REPORT
