@@ -1,0 +1,110 @@
+GATE SEVEN    /    POWER BI DESKTOP
+Basketball ticket strategy seven days before tipoff
+Independent simulation • Only game dates and opponents are historical.
+
+01   SET UP
+
+Extract the ZIP to a permanent folder inside Illinois OneDrive > Documents.
+In Power BI Desktop, create a blank report. Save it as Gate Seven.pbix in that folder.
+Use Home > Get data > Text/CSV for Seats.csv only. Choose Transform Data.
+Keep the query name Seats. Check the header row and these types in Power Query.
+  Date                  GameDate
+  Text                  Matchup, Opponent, Deck, BaseAction
+  Decimal number        ExpectedPaid, BaseGain, BaseLow, BaseHigh, ArenaX, ArenaY
+  Whole number          Remaining columns in Seats
+If the system interprets dots as thousands separators, remove the automatic Changed Type step.
+Choose Change Type > Using Locale with English (United States) for decimal fields.
+Select Close & Apply. Keep the source files in this folder for future refreshes.
+
+02   VERIFY BEFORE DESIGNING
+
+Open 01-Overview-DAX.txt in Notepad. In Power BI Desktop select DAX query view on the left.
+Start a new blank query, paste the entire file, then Run. This query deliberately checks Game 74.
+Expected result for 2026-03-01 | MIL
+  Games 1   Rows 24   Booked 1077081   Paid 10069   Sellable 15084
+  Sell through about 0.66753   Open 5015   Gain 28690.2825   Check 0
+Use Update model with changes and confirm to save the measures. Running alone is temporary.
+If the DAX query view or update command is missing, use New measure for each definition in order.
+For example, enter Section Rows = COUNTROWS('Seats') without the MEASURE 'Seats' prefix.
+Skip DEFINE and the entire EVALUATE section when creating measures one at a time.
+If a measure already exists, edit the existing definition or skip it in manual entry.
+
+Use Measure tools to format Paid Sell Through as Percentage with one decimal.
+Format dollar measures as USD and counts as whole numbers with thousands separators.
+Use display units None to read exact values. The all-games check is 672 rows, 28 games,
+$30,297,418 booked, 81,822 open, $593,298.18 projected gain and Inventory Check 0.
+Paid sell-through divides paid tickets by capacity minus comps. Never average section rates.
+
+03   BUILD THE REPORT
+
+Use the Themes gallery on View or Design and Browse for themes to load GateSeven.json.
+Use a 16:9 page, very light gray background (#F3F6F8), white visual panels, navy text
+(#163A51), and teal (#00776B) for the selected action. Use the same top-left title position
+and 20 px margins throughout. Keep the disclosure on every page.
+  Simulated sales • Historical dates and opponents • Seven days before tipoff
+For each page use a slicer on Seats[Matchup], single select, default 2026-03-01 | MIL.
+You can sync this game slicer across pages. Keep the section slicer local to Pricing.
+
+PAGE 1   Ticket strategy
+Top row    Add four cards for Booked Revenue, Paid Sell Through, Open Seats and Projected Gain.
+Left       Clustered bar chart with Seats[Matchup] on Y and Projected Gain on X. Sort descending.
+           Select the game slicer, Format > Edit interactions, and set its effect on the
+           ranking to None. This keeps all 28 games visible. Set the ranking's interaction
+           with the cards and section table to None too. Use the slicer to change games.
+Right      Table with Seats[Section], Seats[Deck], Open Seats, Paid Sell Through,
+           Default Action and Projected Gain. Set Section to Don't summarize. Sort by gain.
+           Add data bars on Open Seats. Disable the total for mixed actions.
+Footer     Label the default offer as 10% off at base response. Show Inventory Check on a
+           temporary card until it reads 0. Remove that card after validation.
+
+PAGE 2   Arena
+Add a scatter chart using Average of Seats[ArenaX] on X and Average of Seats[ArenaY] on Y.
+Put Seats[Section] in Values or Details as a category. Use Seats[BaseAction] as Legend.
+Use Open Seats as Size and Weekly Pace, Paid Sell Through, Projected Gain and Section in Tooltips.
+Set X range 0 to 600 and Y range 0 to 400. Use a 3:2 plot area and hide gridlines.
+The 24 points represent section centers, not actual arena geometry. A section with zero seats
+open may be invisible with bubble sizing. Remove Size for equal markers in that case.
+Place the section table next to the map. Check that the far left outer point is 211.
+For Milwaukee it has 482 paid, 6 comps, 292 open, 62.3% sold and 41 net sales over seven days.
+
+04   LOAD PRICING ONLY WHEN THE FIRST PAGE CHECKS OUT
+
+Load Offers.csv separately via Text/CSV and Transform Data. Keep the name Offers.
+Do not open it in Excel. There are 1,735,776 rows. Every setting contains three actions.
+  Text                  Strategy, Policy
+  Decimal number        OfferPrice, Spend, NetCash, Gain, LowGain, HighGain
+  Whole number          GameSectionKey, MarkdownPct, ResponsePct, ExtraNeeded, Orders, WinFlag
+Explicitly set the decimal types even if the preview only shows whole dollar values.
+Choose Close & Apply. In Model view verify or create exactly one active relationship.
+  Seats[GameSectionKey] (1)  -->  Offers[GameSectionKey] (*)
+Set cross-filter direction to Single from Seats to Offers. Never merge Offers into Seats.
+The key is GameID times 1000 plus the three-digit section. Each Seats row is unique.
+Run 02-Pricing-DAX.txt in a new DAX query. Expect 3 rows, Discount and 1991.1625.
+Use Update model with changes. Apply USD formatting with two decimals to the money measures.
+
+PAGE 3   Pricing
+Create single-select dropdown slicers in addition to Matchup. For numeric fields choose
+a list or dropdown instead of Between. Show raw whole numbers for both percentage inputs.
+  Seats[Section] = 211   Offers[MarkdownPct] = 10   Offers[ResponsePct] = 100
+The numbers already use percentage points. 100 means the original response assumption.
+Add cards for Recommendation and Winning Gain. Add a table with Offers[Strategy], Decision,
+Offer USD, Projected Orders, Extra Orders Needed, Net USD, Low Case, Gain vs Hold and High Case.
+Turn totals off. Highlight PICK. Use the measures instead of sums of the scenario columns.
+Use a clustered bar chart with Strategy and Gain vs Hold. Keep negative values visible.
+The policy compares projected net cash with holding after campaign costs and a refund allowance.
+The model does not estimate causal campaign response or account for substitution between sections.
+
+TEST THE DECISION
+  MIL • 211 • 10 off • 100 response   Discount at $71.10, 265 orders, 25 extra needed,
+                                      $18,320.46 net, +$1,991.16 vs hold
+  MIL • 211 • 10 off • 50 response    Promote, +$359.18
+  MIL • 211 • 10 off • 0 response     Hold, $0. Discount loses $1,682.93
+  MIL • 211 • 20 off • 100 response   Promote. Discount is below the $67 price floor
+  2025-12-26 | PHI • 102 • 10 • 100   Hold. Discount is below the floor
+Return to the Milwaukee default, save the PBIX and confirm OneDrive sync before signing out.
+
+SOURCE AND TEST SCOPE
+The exports use Gate Seven section_replay, map_marks and offers on the project build.
+The offers grid has 21 markdowns and 41 response levels per game-section, with three actions.
+The source rows and default selections were checked in Python. Power BI Desktop must run
+the included DAX and render the visuals. This kit does not contain a finished PBIX.

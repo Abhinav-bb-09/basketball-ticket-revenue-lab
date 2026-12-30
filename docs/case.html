@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><meta charset="UTF-8"><title>Gate Seven • Ticket pricing case study</title>
+<style>
+@page{size:1120px 760px;margin:0}*{box-sizing:border-box}html{background:#d8e3e3}body{margin:0;color:#102f3d;font:18px/1.48 Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{background:white;width:1120px;height:760px;margin:20px auto;position:relative;break-after:page;padding:45px 60px}main:last-child{break-after:auto}
+header,footer,.line{display:flex;justify-content:space-between;align-items:center}header,footer{font-size:13px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;color:#007968}header{border-bottom:1px solid #83bcb4;padding-bottom:15px;margin-bottom:27px}footer{position:absolute;bottom:30px;left:60px;right:60px;font-size:12px;color:#395663;letter-spacing:.6px}
+h1{font-size:40px;letter-spacing:-1.35px;line-height:1.13;margin:0 0 16px}h2{font-size:23px;letter-spacing:-.5px;margin:0 0 8px}p{margin:0 0 17px}small{font-size:15px;color:#435f66}strong{color:#007463}.dark{background:#092a39;color:#fff}.dark strong,.dark header,.dark footer{color:#85e8c7}.dark p{color:#cde0e7}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:45px;margin-top:26px}table{border-collapse:collapse;width:100%;font-size:18px}td,th{border-bottom:1px solid #c4d7da;text-align:right;padding:12px 10px}td:first-child,th:first-child{text-align:left}th{font-size:14px;background:#edf4f4}tr.emph{background:#d9f7ec;font-weight:bold}.out{margin-top:23px;background:#edf5f4;border-left:5px solid #047c6d;padding:18px 22px}.bar{height:38px;background:#e4f0ef;margin:6px 0 18px}.bar div{height:100%;background:#087a70}b.num{display:block;font-size:45px;line-height:1.25;letter-spacing:-1.5px}article{padding-top:15px;border-top:2px solid #4cb59f;margin-bottom:24px}img{max-width:100%;display:block}li{padding-bottom:10px}
+@media print{main{margin:0}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+<main class="dark"><header><span>Gate Seven &nbsp; / &nbsp; Chicago ticket revenue lab</span><span>01 &nbsp; Executive decision</span></header>
+<h1>Where would a discount pay for itself?</h1>
+<div class="pair" style="grid-template-columns:385px 1fr;align-items:center">
+<div><p>Seven days before the Milwaukee matchup, a ticketing director has 5,015 open seats. Should the team discount every section?</p>
+<h2><strong>Start with Section 211.</strong></h2><p>Test a 10% offer against a full-price holdout. It needs 25 additional orders to break even. The default scenario assumes 53.</p>
+<p>The economics depend on how many fans change their behavior. Actual demand response is unknown.</p>
+<p style="font-size:15px">Abhinav Sharma &nbsp; / &nbsp; Independent case study</p></div>
+<img src="overview.jpg" alt="Offline dashboard for the March 1, 2026 game, seven days before tipoff"></div>
+<footer><span>Historical schedule · simulated ticket sales and prices</span><span>March 1, 2026 replay &nbsp; / &nbsp; USD</span></footer></main>
+<main><header><span>Gate Seven &nbsp; / &nbsp; Chicago ticket revenue lab</span><span>02 &nbsp; Inventory</span></header>
+<h1>The most empty seats can be a poor pricing signal</h1>
+<p>The Utah matchup has the most projected unsold seats. Milwaukee has a smaller gap and a much larger modeled gain. A discount can attract buyers only if enough fans respond.</p>
+<table><tr><th>Historical matchup</th><th>Estimated unsold at tipoff</th><th>Modeled gain vs hold</th></tr>
+<tr><td>Jan 14 · Utah</td><td>8,663</td><td>$4,383</td></tr>
+<tr class="emph"><td>Mar 1 · Milwaukee</td><td>1,712</td><td>$28,690</td></tr></table>
+<div class="pair"><div><h2>Milwaukee at the seven-day cutoff</h2>
+<p>Of 15,360 seats, 276 are complimentary. The remaining 15,084 include 10,069 paid bookings, or <strong>66.8% sell-through.</strong> A no-show still contributes to paid sales.</p></div>
+<div><h2>Separate demand from opportunity</h2><p>Projected gains sum the best qualifying action in each section. The model assumes separate campaigns. Switching between sections could lower the total.</p></div></div>
+<div class="out">The comparison selects two extremes from 28 historical replays to explain the decision rule. Neither figure is a realized return.</div>
+<footer><span>Source · section_replay.csv &nbsp; / &nbsp; games 62 and 74</span><span>Default scenarios · USD</span></footer></main>
+<main><header><span>Gate Seven &nbsp; / &nbsp; Chicago ticket revenue lab</span><span>03 &nbsp; Forecast check</span></header>
+<h1>How many tickets would sell at list price?</h1><p>The models used bookings through seven days before tipoff to forecast final paid seats.</p>
+<div class="pair" style="grid-template-columns:1.2fr 1fr"><div><h2>Mean absolute error in seats</h2><p><small>Per game and section · smaller is better · 0–50 seats</small></p>
+<div class="line"><span>Historical booking curve</span><b>43.74</b></div><div class="bar"><div style="width:87.48%;background:#597381"></div></div>
+<div class="line"><span>Random forest</span><b>21.18</b></div><div class="bar"><div style="width:42.36%"></div></div>
+<p><small>672 section forecasts over 28 games. Sections from the same game share demand shocks.</small></p></div>
+<div><h2>Chronological evaluation</h2>
+<p>Train on 41 games and select the model on the next 13. Refit on all 54 completed games before the first test cutoff. Keep each game’s 24 sections together.</p>
+<p>Exclude outcomes, future purchases and attendance from prediction inputs.</p></div></div>
+<div class="out"><b>What the test establishes</b><br>Forecast accuracy cannot tell us how customers will respond to a discount.</div>
+<footer><span>Source · audit.json and src/forecast.py</span><span>Simulated transactions · test games 55–82</span></footer></main>
+<main><header><span>Gate Seven &nbsp; / &nbsp; Chicago ticket revenue lab</span><span>04 &nbsp; Offer economics</span></header>
+<h1>Section 211 needs 237 orders at $71.10</h1>
+<p>There are 292 seats available. The offer clears the $67 price floor. The calculation protects the 482 existing purchases and applies the price change to future sales only.</p>
+<table><tr><th>Action</th><th>Future orders</th><th>Offer</th><th>Spend</th><th>Net cash</th><th>Gain</th></tr>
+<tr><td>Hold</td><td>212</td><td>$79.00</td><td>$0</td><td>$16,329.30</td><td>—</td></tr>
+<tr><td>Full-price promotion</td><td>227</td><td>$79.00</td><td>$180</td><td>$17,304.68</td><td>+$975.38</td></tr>
+<tr class="emph"><td>10% discount</td><td>265</td><td>$71.10</td><td>$50</td><td>$18,320.46</td><td>+$1,991.16</td></tr></table>
+<div class="pair"><div><h2>Break-even math</h2><p>Divide the hold amount plus $50 by the offer price after a 2.5% refund allowance. Round up to 237 orders. That requires 25 more than the 212 baseline, a lift of 11.8%.</p></div>
+<div><h2>The risk of discounting</h2><p>At half the assumed response, the discount gains $189. Promotion gains $359. With no change in demand, the discount <strong>loses $1,683</strong> through lower yield and campaign costs.</p></div></div>
+<footer><span>Source · scenarios.csv &nbsp; / &nbsp; game 74, Section 211</span><span>Conditional cash flows · final week only</span></footer></main>
+<main class="dark"><header><span>Gate Seven &nbsp; / &nbsp; Chicago ticket revenue lab</span><span>05 &nbsp; Proposed pilot</span></header>
+<h1>Test the response before expanding the offer</h1>
+<p>Use a future pilot to estimate how much revenue the offer adds across the whole arena. No pilot or real-world campaign has been conducted.</p>
+<div class="pair"><div><article><h2><strong>01 &nbsp; Choose comparable games</strong></h2>
+<p>Group games by weekday, opponent tier and sales pace. Randomize games to hold, outreach or a protected offer in selected sections.</p></article>
+<article><h2><strong>02 &nbsp; Measure the total effect</strong></h2>
+<p>Compare final-week cash after refunds and marketing per sellable seat. Include adjacent sections to detect buyers trading down.</p></article></div>
+<div><article><h2><strong>03 &nbsp; Protect existing buyers</strong></h2><p>Exclude existing purchases and enforce the floor. Track paid price, refunds and season-holder complaints. Pause if a price breaches the floor.</p></article>
+<article><h2><strong>04 &nbsp; Know when to hold</strong></h2><p>In the Philadelphia replay, Section 102 fails the discount floor. Outreach loses $10.35 at half response. Hold at $174.</p></article></div></div>
+<footer><span>Independent study · simulated commercial data</span><span>Counterexample · game 55, Section 102</span></footer></main></html>

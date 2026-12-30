@@ -1,0 +1,298 @@
+metric_id,definition,formula,unit,filters,cutoff,data_status,source,sql_path,value,run_id,validation,dashboard
+tickets,tickets,COUNT of issues,count,82 games,final,synthetic,ledger,sql/snapshots.sql,1032649,S271226-v1,checked,audit
+attendees,attendees,distinct valid scanned tickets,count,82 games,final,synthetic,ledger,sql/snapshots.sql,928215,S271226-v1,checked,audit
+refunds,refunds,COUNT with refund_d,count,82 games,final,synthetic,ledger,sql/snapshots.sql,17991,S271226-v1,checked,audit
+dup_scans,dup scans,scans minus attendees,count,82 games,final,synthetic,ledger,sql/snapshots.sql,5574,S271226-v1,checked,audit
+net,net,sum unrefunded price,USD,82 games,final,synthetic,ledger,sql/snapshots.sql,94068291,S271226-v1,checked,audit
+final_paid,final paid,count unrefunded positive-price tickets,count,82 games,final,synthetic,ledger,sql/snapshots.sql,990885,S271226-v1,checked,audit
+entry_rate,Distinct scans per valid issue,attendees/(tickets-refunds),ratio,82 games,final,synthetic,ledger,sql/snapshots.sql,0.9148057769218791,S271226-v1,checked,audit
+MAE_curve,Historical baseline,sum(abs(final_paid-paid-0.975*predicted_orders))/672,seats per section,games 55–82,D-7 vs final,backtest,decisions.csv,src/forecast.py,43.738913690476195,S271226-v1,checked,method
+MAE_forest,Random forest,sum(abs(final_paid-paid-0.975*predicted_orders))/672,seats per section,games 55–82,D-7 vs final,backtest,decisions.csv,src/forecast.py,21.180691964285714,S271226-v1,checked,method
+paid,paid,sum(paid),seats,game 55,D-7,synthetic,section_replay.csv,src/export.py,11982.0,S271226-v1,checked,overview
+open,open,sum(remaining),seats,game 55,D-7,synthetic,section_replay.csv,src/export.py,3088.0,S271226-v1,checked,overview
+sell_through,sell through,paid/(capacity-comps),ratio,game 55,D-7,synthetic,section_replay.csv,src/export.py,0.79509,S271226-v1,checked,overview
+booked,booked,sum(net_sales),USD,game 55,D-7,synthetic,section_replay.csv,src/export.py,1177037.0,S271226-v1,checked,overview
+realized_price,realized price,net_sales/paid,USD,game 55,D-7,synthetic,section_replay.csv,src/export.py,98.233767,S271226-v1,checked,overview
+revenue_per_sellable,revenue per sellable,net_sales/(capacity-comps),USD,game 55,D-7,synthetic,section_replay.csv,src/export.py,78.104645,S271226-v1,checked,overview
+pace,pace,net change D-14 to D-7,seats,game 55,D-7,synthetic,section_replay.csv,src/export.py,932.0,S271226-v1,checked,overview
+forecast,forecast,sum(paid+gross*0.975),seats,game 55,D-7,forecast,section_replay.csv,src/export.py,14556.0,S271226-v1,checked,overview
+opportunity,opportunity,sum(selected base minus hold),USD,game 55,D-7,scenario,section_replay.csv,sql/verify.sql,11804.125,S271226-v1,checked,overview
+paid,paid,sum(paid),seats,game 56,D-7,synthetic,section_replay.csv,src/export.py,10269.0,S271226-v1,checked,overview
+open,open,sum(remaining),seats,game 56,D-7,synthetic,section_replay.csv,src/export.py,4800.0,S271226-v1,checked,overview
+sell_through,sell through,paid/(capacity-comps),ratio,game 56,D-7,synthetic,section_replay.csv,src/export.py,0.681465,S271226-v1,checked,overview
+booked,booked,sum(net_sales),USD,game 56,D-7,synthetic,section_replay.csv,src/export.py,1092595.0,S271226-v1,checked,overview
+realized_price,realized price,net_sales/paid,USD,game 56,D-7,synthetic,section_replay.csv,src/export.py,106.39741,S271226-v1,checked,overview
+revenue_per_sellable,revenue per sellable,net_sales/(capacity-comps),USD,game 56,D-7,synthetic,section_replay.csv,src/export.py,72.506138,S271226-v1,checked,overview
+pace,pace,net change D-14 to D-7,seats,game 56,D-7,synthetic,section_replay.csv,src/export.py,748.0,S271226-v1,checked,overview
+forecast,forecast,sum(paid+gross*0.975),seats,game 56,D-7,forecast,section_replay.csv,src/export.py,13486.5,S271226-v1,checked,overview
+opportunity,opportunity,sum(selected base minus hold),USD,game 56,D-7,scenario,section_replay.csv,sql/verify.sql,26241.05,S271226-v1,checked,overview
+paid,paid,sum(paid),seats,game 57,D-7,synthetic,section_replay.csv,src/export.py,7599.0,S271226-v1,checked,overview
+open,open,sum(remaining),seats,game 57,D-7,synthetic,section_replay.csv,src/export.py,7465.0,S271226-v1,checked,overview
+sell_through,sell through,paid/(capacity-comps),ratio,game 57,D-7,synthetic,section_replay.csv,src/export.py,0.504448,S271226-v1,checked,overview
+booked,booked,sum(net_sales),USD,game 57,D-7,synthetic,section_replay.csv,src/export.py,724129.0,S271226-v1,checked,overview
+realized_price,realized price,net_sales/paid,USD,game 57,D-7,synthetic,section_replay.csv,src/export.py,95.29267,S271226-v1,checked,overview
+revenue_per_sellable,revenue per sellable,net_sales/(capacity-comps),USD,game 57,D-7,synthetic,section_replay.csv,src/export.py,48.070167,S271226-v1,checked,overview
+pace,pace,net change D-14 to D-7,seats,game 57,D-7,synthetic,section_replay.csv,src/export.py,470.0,S271226-v1,checked,overview
+forecast,forecast,sum(paid+gross*0.975),seats,game 57,D-7,forecast,section_replay.csv,src/export.py,10458.675,S271226-v1,checked,overview
+opportunity,opportunity,sum(selected base minus hold),USD,game 57,D-7,scenario,section_replay.csv,sql/verify.sql,21288.96,S271226-v1,checked,overview
+paid,paid,sum(paid),seats,game 58,D-7,synthetic,section_replay.csv,src/export.py,9907.0,S271226-v1,checked,overview
+open,open,sum(remaining),seats,game 58,D-7,synthetic,section_replay.csv,src/export.py,5195.0,S271226-v1,checked,overview
+sell_through,sell through,paid/(capacity-comps),ratio,game 58,D-7,synthetic,section_replay.csv,src/export.py,0.656006,S271226-v1,checked,overview
+booked,booked,sum(net_sales),USD,game 58,D-7,synthetic,section_replay.csv,src/export.py,941512.0,S271226-v1,checked,overview
+realized_price,realized price,net_sales/paid,USD,game 58,D-7,synthetic,section_replay.csv,src/export.py,95.035026,S271226-v1,checked,overview
+revenue_per_sellable,revenue per sellable,net_sales/(capacity-comps),USD,game 58,D-7,synthetic,section_replay.csv,src/export.py,62.343531,S271226-v1,checked,overview
+pace,pace,net change D-14 to D-7,seats,game 58,D-7,synthetic,section_replay.csv,src/export.py,786.0,S271226-v1,checked,overview
+forecast,forecast,sum(paid+gross*0.975),seats,game 58,D-7,forecast,section_replay.csv,src/export.py,13144.975,S271226-v1,checked,overview
+opportunity,opportunity,sum(selected base minus hold),USD,game 58,D-7,scenario,section_replay.csv,sql/verify.sql,24698.145,S271226-v1,checked,overview
+paid,paid,sum(paid),seats,game 59,D-7,synthetic,section_replay.csv,src/export.py,8707.0,S271226-v1,checked,overview
+open,open,sum(remaining),seats,game 59,D-7,synthetic,section_replay.csv,src/export.py,6344.0,S271226-v1,checked,overview
+sell_through,sell through,paid/(capacity-comps),ratio,game 59,D-7,synthetic,section_replay.csv,src/export.py,0.5785,S271226-v1,checked,overview
+booked,booked,sum(net_sales),USD,game 59,D-7,synthetic,section_replay.csv,src/export.py,867868.0,S271226-v1,checked,overview
+realized_price,realized price,net_sales/paid,USD,game 59,D-7,synthetic,section_replay.csv,src/export.py,99.674744,S271226-v1,checked,overview
+revenue_per_sellable,revenue per sellable,net_sales/(capacity-comps),USD,game 59,D-7,synthetic,section_replay.csv,src/export.py,57.661816,S271226-v1,checked,overview
+pace,pace,net change D-14 to D-7,seats,game 59,D-7,synthetic,section_replay.csv,src/export.py,607.0,S271226-v1,checked,overview
+forecast,forecast,sum(paid+gross*0.975),seats,game 59,D-7,forecast,section_replay.csv,src/export.py,11897.2,S271226-v1,checked,overview
+opportunity,opportunity,sum(selected base minus hold),USD,game 59,D-7,scenario,section_replay.csv,sql/verify.sql,25618.545,S271226-v1,checked,overview
+paid,paid,sum(paid),seats,game 60,D-7,synthetic,section_replay.csv,src/export.py,8873.0,S271226-v1,checked,overview
+open,open,sum(remaining),seats,game 60,D-7,synthetic,section_replay.csv,src/export.py,6183.0,S271226-v1,checked,overview
+sell_through,sell through,paid/(capacity-comps),ratio,game 60,D-7,synthetic,section_replay.csv,src/export.py,0.589333,S271226-v1,checked,overview
+booked,booked,sum(net_sales),USD,game 60,D-7,synthetic,section_replay.csv,src/export.py,815606.0,S271226-v1,checked,overview
+realized_price,realized price,net_sales/paid,USD,game 60,D-7,synthetic,section_replay.csv,src/export.py,91.919982,S271226-v1,checked,overview
+revenue_per_sellable,revenue per sellable,net_sales/(capacity-comps),USD,game 60,D-7,synthetic,section_replay.csv,src/export.py,54.171493,S271226-v1,checked,overview
+pace,pace,net change D-14 to D-7,seats,game 60,D-7,synthetic,section_replay.csv,src/export.py,607.0,S271226-v1,checked,overview
+forecast,forecast,sum(paid+gross*0.975),seats,game 60,D-7,forecast,section_replay.csv,src/export.py,11915.975,S271226-v1,checked,overview
+opportunity,opportunity,sum(selected base minus hold),USD,game 60,D-7,scenario,section_replay.csv,sql/verify.sql,22590.975,S271226-v1,checked,overview
+paid,paid,sum(paid),seats,game 61,D-7,synthetic,section_replay.csv,src/export.py,10531.0,S271226-v1,checked,overview
+open,open,sum(remaining),seats,game 61,D-7,synthetic,section_replay.csv,src/export.py,4530.0,S271226-v1,checked,overview
+sell_through,sell through,paid/(capacity-comps),ratio,game 61,D-7,synthetic,section_replay.csv,src/export.py,0.699223,S271226-v1,checked,overview
+booked,booked,sum(net_sales),USD,game 61,D-7,synthetic,section_replay.csv,src/export.py,1032674.0,S271226-v1,checked,overview
+realized_price,realized price,net_sales/paid,USD,game 61,D-7,synthetic,section_replay.csv,src/export.py,98.060393,S271226-v1,checked,overview
+revenue_per_sellable,revenue per sellable,net_sales/(capacity-comps),USD,game 61,D-7,synthetic,section_replay.csv,src/export.py,68.566098,S271226-v1,checked,overview
+pace,pace,net change D-14 to D-7,seats,game 61,D-7,synthetic,section_replay.csv,src/export.py,736.0,S271226-v1,checked,overview
+forecast,forecast,sum(paid+gross*0.975),seats,game 61,D-7,forecast,section_replay.csv,src/export.py,13713.4,S271226-v1,checked,overview
+opportunity,opportunity,sum(selected base minus hold),USD,game 61,D-7,scenario,section_replay.csv,sql/verify.sql,22894.395,S271226-v1,checked,overview
+paid,paid,sum(paid),seats,game 62,D-7,synthetic,section_replay.csv,src/export.py,5154.0,S271226-v1,checked,overview
+open,open,sum(remaining),seats,game 62,D-7,synthetic,section_replay.csv,src/export.py,9948.0,S271226-v1,checked,overview
+sell_through,sell through,paid/(capacity-comps),ratio,game 62,D-7,synthetic,section_replay.csv,src/export.py,0.341279,S271226-v1,checked,overview
+booked,booked,sum(net_sales),USD,game 62,D-7,synthetic,section_replay.csv,src/export.py,468986.0,S271226-v1,checked,overview
+realized_price,realized price,net_sales/paid,USD,game 62,D-7,synthetic,section_replay.csv,src/export.py,90.994567,S271226-v1,checked,overview
+revenue_per_sellable,revenue per sellable,net_sales/(capacity-comps),USD,game 62,D-7,synthetic,section_replay.csv,src/export.py,31.054562,S271226-v1,checked,overview
+pace,pace,net change D-14 to D-7,seats,game 62,D-7,synthetic,section_replay.csv,src/export.py,222.0,S271226-v1,checked,overview
+forecast,forecast,sum(paid+gross*0.975),seats,game 62,D-7,forecast,section_replay.csv,src/export.py,6439.05,S271226-v1,checked,overview
+opportunity,opportunity,sum(selected base minus hold),USD,game 62,D-7,scenario,section_replay.csv,sql/verify.sql,4383.465,S271226-v1,checked,overview
+paid,paid,sum(paid),seats,game 63,D-7,synthetic,section_replay.csv,src/export.py,9222.0,S271226-v1,checked,overview
+open,open,sum(remaining),seats,game 63,D-7,synthetic,section_replay.csv,src/export.py,5852.0,S271226-v1,checked,overview
+sell_through,sell through,paid/(capacity-comps),ratio,game 63,D-7,synthetic,section_replay.csv,src/export.py,0.611782,S271226-v1,checked,overview
+booked,booked,sum(net_sales),USD,game 63,D-7,synthetic,section_replay.csv,src/export.py,847127.0,S271226-v1,checked,overview
+realized_price,realized price,net_sales/paid,USD,game 63,D-7,synthetic,section_replay.csv,src/export.py,91.859358,S271226-v1,checked,overview
+revenue_per_sellable,revenue per sellable,net_sales/(capacity-comps),USD,game 63,D-7,synthetic,section_replay.csv,src/export.py,56.19789,S271226-v1,checked,overview
+pace,pace,net change D-14 to D-7,seats,game 63,D-7,synthetic,section_replay.csv,src/export.py,622.0,S271226-v1,checked,overview
+forecast,forecast,sum(paid+gross*0.975),seats,game 63,D-7,forecast,section_replay.csv,src/export.py,12381.975,S271226-v1,checked,overview
+opportunity,opportunity,sum(selected base minus hold),USD,game 63,D-7,scenario,section_replay.csv,sql/verify.sql,23422.845,S271226-v1,checked,overview
+paid,paid,sum(paid),seats,game 64,D-7,synthetic,section_replay.csv,src/export.py,8934.0,S271226-v1,checked,overview
+open,open,sum(remaining),seats,game 64,D-7,synthetic,section_replay.csv,src/export.py,6141.0,S271226-v1,checked,overview
+sell_through,sell through,paid/(capacity-comps),ratio,game 64,D-7,synthetic,section_replay.csv,src/export.py,0.592637,S271226-v1,checked,overview
+booked,booked,sum(net_sales),USD,game 64,D-7,synthetic,section_replay.csv,src/export.py,858817.0,S271226-v1,checked,overview
+realized_price,realized price,net_sales/paid,USD,game 64,D-7,synthetic,section_replay.csv,src/export.py,96.129058,S271226-v1,checked,overview
+revenue_per_sellable,revenue per sellable,net_sales/(capacity-comps),USD,game 64,D-7,synthetic,section_replay.csv,src/export.py,56.969619,S271226-v1,checked,overview
+pace,pace,net change D-14 to D-7,seats,game 64,D-7,synthetic,section_replay.csv,src/export.py,599.0,S271226-v1,checked,overview
+forecast,forecast,sum(paid+gross*0.975),seats,game 64,D-7,forecast,section_replay.csv,src/export.py,12144.675,S271226-v1,checked,overview
+opportunity,opportunity,sum(selected base minus hold),USD,game 64,D-7,scenario,section_replay.csv,sql/verify.sql,24388.095,S271226-v1,checked,overview
+paid,paid,sum(paid),seats,game 65,D-7,synthetic,section_replay.csv,src/export.py,12012.0,S271226-v1,checked,overview
+open,open,sum(remaining),seats,game 65,D-7,synthetic,section_replay.csv,src/export.py,3026.0,S271226-v1,checked,overview
+sell_through,sell through,paid/(capacity-comps),ratio,game 65,D-7,synthetic,section_replay.csv,src/export.py,0.798776,S271226-v1,checked,overview
+booked,booked,sum(net_sales),USD,game 65,D-7,synthetic,section_replay.csv,src/export.py,1264884.0,S271226-v1,checked,overview
+realized_price,realized price,net_sales/paid,USD,game 65,D-7,synthetic,section_replay.csv,src/export.py,105.301698,S271226-v1,checked,overview
+revenue_per_sellable,revenue per sellable,net_sales/(capacity-comps),USD,game 65,D-7,synthetic,section_replay.csv,src/export.py,84.112515,S271226-v1,checked,overview
+pace,pace,net change D-14 to D-7,seats,game 65,D-7,synthetic,section_replay.csv,src/export.py,956.0,S271226-v1,checked,overview
+forecast,forecast,sum(paid+gross*0.975),seats,game 65,D-7,forecast,section_replay.csv,src/export.py,14555.775,S271226-v1,checked,overview
+opportunity,opportunity,sum(selected base minus hold),USD,game 65,D-7,scenario,section_replay.csv,sql/verify.sql,12960.9,S271226-v1,checked,overview
+paid,paid,sum(paid),seats,game 66,D-7,synthetic,section_replay.csv,src/export.py,8682.0,S271226-v1,checked,overview
+open,open,sum(remaining),seats,game 66,D-7,synthetic,section_replay.csv,src/export.py,6363.0,S271226-v1,checked,overview
+sell_through,sell through,paid/(capacity-comps),ratio,game 66,D-7,synthetic,section_replay.csv,src/export.py,0.577069,S271226-v1,checked,overview
+booked,booked,sum(net_sales),USD,game 66,D-7,synthetic,section_replay.csv,src/export.py,888358.0,S271226-v1,checked,overview
+realized_price,realized price,net_sales/paid,USD,game 66,D-7,synthetic,section_replay.csv,src/export.py,102.321815,S271226-v1,checked,overview
+revenue_per_sellable,revenue per sellable,net_sales/(capacity-comps),USD,game 66,D-7,synthetic,section_replay.csv,src/export.py,59.046726,S271226-v1,checked,overview
+pace,pace,net change D-14 to D-7,seats,game 66,D-7,synthetic,section_replay.csv,src/export.py,564.0,S271226-v1,checked,overview
+forecast,forecast,sum(paid+gross*0.975),seats,game 66,D-7,forecast,section_replay.csv,src/export.py,12005.775,S271226-v1,checked,overview
+opportunity,opportunity,sum(selected base minus hold),USD,game 66,D-7,scenario,section_replay.csv,sql/verify.sql,28023.675,S271226-v1,checked,overview
+paid,paid,sum(paid),seats,game 67,D-7,synthetic,section_replay.csv,src/export.py,8584.0,S271226-v1,checked,overview
+open,open,sum(remaining),seats,game 67,D-7,synthetic,section_replay.csv,src/export.py,6492.0,S271226-v1,checked,overview
+sell_through,sell through,paid/(capacity-comps),ratio,game 67,D-7,synthetic,section_replay.csv,src/export.py,0.569382,S271226-v1,checked,overview
+booked,booked,sum(net_sales),USD,game 67,D-7,synthetic,section_replay.csv,src/export.py,819357.0,S271226-v1,checked,overview
+realized_price,realized price,net_sales/paid,USD,game 67,D-7,synthetic,section_replay.csv,src/export.py,95.451654,S271226-v1,checked,overview
+revenue_per_sellable,revenue per sellable,net_sales/(capacity-comps),USD,game 67,D-7,synthetic,section_replay.csv,src/export.py,54.348435,S271226-v1,checked,overview
+pace,pace,net change D-14 to D-7,seats,game 67,D-7,synthetic,section_replay.csv,src/export.py,542.0,S271226-v1,checked,overview
+forecast,forecast,sum(paid+gross*0.975),seats,game 67,D-7,forecast,section_replay.csv,src/export.py,11841.475,S271226-v1,checked,overview
+opportunity,opportunity,sum(selected base minus hold),USD,game 67,D-7,scenario,section_replay.csv,sql/verify.sql,25047.39,S271226-v1,checked,overview
+paid,paid,sum(paid),seats,game 68,D-7,synthetic,section_replay.csv,src/export.py,10513.0,S271226-v1,checked,overview
+open,open,sum(remaining),seats,game 68,D-7,synthetic,section_replay.csv,src/export.py,4548.0,S271226-v1,checked,overview
+sell_through,sell through,paid/(capacity-comps),ratio,game 68,D-7,synthetic,section_replay.csv,src/export.py,0.698028,S271226-v1,checked,overview
+booked,booked,sum(net_sales),USD,game 68,D-7,synthetic,section_replay.csv,src/export.py,1026551.0,S271226-v1,checked,overview
+realized_price,realized price,net_sales/paid,USD,game 68,D-7,synthetic,section_replay.csv,src/export.py,97.645867,S271226-v1,checked,overview
+revenue_per_sellable,revenue per sellable,net_sales/(capacity-comps),USD,game 68,D-7,synthetic,section_replay.csv,src/export.py,68.159551,S271226-v1,checked,overview
+pace,pace,net change D-14 to D-7,seats,game 68,D-7,synthetic,section_replay.csv,src/export.py,764.0,S271226-v1,checked,overview
+forecast,forecast,sum(paid+gross*0.975),seats,game 68,D-7,forecast,section_replay.csv,src/export.py,13699.3,S271226-v1,checked,overview
+opportunity,opportunity,sum(selected base minus hold),USD,game 68,D-7,scenario,section_replay.csv,sql/verify.sql,22879.705,S271226-v1,checked,overview
+paid,paid,sum(paid),seats,game 69,D-7,synthetic,section_replay.csv,src/export.py,7959.0,S271226-v1,checked,overview
+open,open,sum(remaining),seats,game 69,D-7,synthetic,section_replay.csv,src/export.py,7083.0,S271226-v1,checked,overview
+sell_through,sell through,paid/(capacity-comps),ratio,game 69,D-7,synthetic,section_replay.csv,src/export.py,0.529118,S271226-v1,checked,overview
+booked,booked,sum(net_sales),USD,game 69,D-7,synthetic,section_replay.csv,src/export.py,759124.0,S271226-v1,checked,overview
+realized_price,realized price,net_sales/paid,USD,game 69,D-7,synthetic,section_replay.csv,src/export.py,95.379319,S271226-v1,checked,overview
+revenue_per_sellable,revenue per sellable,net_sales/(capacity-comps),USD,game 69,D-7,synthetic,section_replay.csv,src/export.py,50.466959,S271226-v1,checked,overview
+pace,pace,net change D-14 to D-7,seats,game 69,D-7,synthetic,section_replay.csv,src/export.py,459.0,S271226-v1,checked,overview
+forecast,forecast,sum(paid+gross*0.975),seats,game 69,D-7,forecast,section_replay.csv,src/export.py,11138.475,S271226-v1,checked,overview
+opportunity,opportunity,sum(selected base minus hold),USD,game 69,D-7,scenario,section_replay.csv,sql/verify.sql,24131.28,S271226-v1,checked,overview
+paid,paid,sum(paid),seats,game 70,D-7,synthetic,section_replay.csv,src/export.py,8037.0,S271226-v1,checked,overview
+open,open,sum(remaining),seats,game 70,D-7,synthetic,section_replay.csv,src/export.py,6995.0,S271226-v1,checked,overview
+sell_through,sell through,paid/(capacity-comps),ratio,game 70,D-7,synthetic,section_replay.csv,src/export.py,0.534659,S271226-v1,checked,overview
+booked,booked,sum(net_sales),USD,game 70,D-7,synthetic,section_replay.csv,src/export.py,805664.0,S271226-v1,checked,overview
+realized_price,realized price,net_sales/paid,USD,game 70,D-7,synthetic,section_replay.csv,src/export.py,100.24437,S271226-v1,checked,overview
+revenue_per_sellable,revenue per sellable,net_sales/(capacity-comps),USD,game 70,D-7,synthetic,section_replay.csv,src/export.py,53.596594,S271226-v1,checked,overview
+pace,pace,net change D-14 to D-7,seats,game 70,D-7,synthetic,section_replay.csv,src/export.py,527.0,S271226-v1,checked,overview
+forecast,forecast,sum(paid+gross*0.975),seats,game 70,D-7,forecast,section_replay.csv,src/export.py,11157.975,S271226-v1,checked,overview
+opportunity,opportunity,sum(selected base minus hold),USD,game 70,D-7,scenario,section_replay.csv,sql/verify.sql,25174.53,S271226-v1,checked,overview
+paid,paid,sum(paid),seats,game 71,D-7,synthetic,section_replay.csv,src/export.py,7805.0,S271226-v1,checked,overview
+open,open,sum(remaining),seats,game 71,D-7,synthetic,section_replay.csv,src/export.py,7281.0,S271226-v1,checked,overview
+sell_through,sell through,paid/(capacity-comps),ratio,game 71,D-7,synthetic,section_replay.csv,src/export.py,0.517367,S271226-v1,checked,overview
+booked,booked,sum(net_sales),USD,game 71,D-7,synthetic,section_replay.csv,src/export.py,835503.0,S271226-v1,checked,overview
+realized_price,realized price,net_sales/paid,USD,game 71,D-7,synthetic,section_replay.csv,src/export.py,107.047149,S271226-v1,checked,overview
+revenue_per_sellable,revenue per sellable,net_sales/(capacity-comps),USD,game 71,D-7,synthetic,section_replay.csv,src/export.py,55.382673,S271226-v1,checked,overview
+pace,pace,net change D-14 to D-7,seats,game 71,D-7,synthetic,section_replay.csv,src/export.py,476.0,S271226-v1,checked,overview
+forecast,forecast,sum(paid+gross*0.975),seats,game 71,D-7,forecast,section_replay.csv,src/export.py,10931.825,S271226-v1,checked,overview
+opportunity,opportunity,sum(selected base minus hold),USD,game 71,D-7,scenario,section_replay.csv,sql/verify.sql,27040.3875,S271226-v1,checked,overview
+paid,paid,sum(paid),seats,game 72,D-7,synthetic,section_replay.csv,src/export.py,7519.0,S271226-v1,checked,overview
+open,open,sum(remaining),seats,game 72,D-7,synthetic,section_replay.csv,src/export.py,7544.0,S271226-v1,checked,overview
+sell_through,sell through,paid/(capacity-comps),ratio,game 72,D-7,synthetic,section_replay.csv,src/export.py,0.49917,S271226-v1,checked,overview
+booked,booked,sum(net_sales),USD,game 72,D-7,synthetic,section_replay.csv,src/export.py,662975.0,S271226-v1,checked,overview
+realized_price,realized price,net_sales/paid,USD,game 72,D-7,synthetic,section_replay.csv,src/export.py,88.173294,S271226-v1,checked,overview
+revenue_per_sellable,revenue per sellable,net_sales/(capacity-comps),USD,game 72,D-7,synthetic,section_replay.csv,src/export.py,44.013477,S271226-v1,checked,overview
+pace,pace,net change D-14 to D-7,seats,game 72,D-7,synthetic,section_replay.csv,src/export.py,448.0,S271226-v1,checked,overview
+forecast,forecast,sum(paid+gross*0.975),seats,game 72,D-7,forecast,section_replay.csv,src/export.py,10034.5,S271226-v1,checked,overview
+opportunity,opportunity,sum(selected base minus hold),USD,game 72,D-7,scenario,section_replay.csv,sql/verify.sql,16717.1025,S271226-v1,checked,overview
+paid,paid,sum(paid),seats,game 73,D-7,synthetic,section_replay.csv,src/export.py,7736.0,S271226-v1,checked,overview
+open,open,sum(remaining),seats,game 73,D-7,synthetic,section_replay.csv,src/export.py,7337.0,S271226-v1,checked,overview
+sell_through,sell through,paid/(capacity-comps),ratio,game 73,D-7,synthetic,section_replay.csv,src/export.py,0.513236,S271226-v1,checked,overview
+booked,booked,sum(net_sales),USD,game 73,D-7,synthetic,section_replay.csv,src/export.py,687244.0,S271226-v1,checked,overview
+realized_price,realized price,net_sales/paid,USD,game 73,D-7,synthetic,section_replay.csv,src/export.py,88.837125,S271226-v1,checked,overview
+revenue_per_sellable,revenue per sellable,net_sales/(capacity-comps),USD,game 73,D-7,synthetic,section_replay.csv,src/export.py,45.594374,S271226-v1,checked,overview
+pace,pace,net change D-14 to D-7,seats,game 73,D-7,synthetic,section_replay.csv,src/export.py,462.0,S271226-v1,checked,overview
+forecast,forecast,sum(paid+gross*0.975),seats,game 73,D-7,forecast,section_replay.csv,src/export.py,10324.625,S271226-v1,checked,overview
+opportunity,opportunity,sum(selected base minus hold),USD,game 73,D-7,scenario,section_replay.csv,sql/verify.sql,17315.3625,S271226-v1,checked,overview
+paid,paid,sum(paid),seats,game 74,D-7,synthetic,section_replay.csv,src/export.py,10069.0,S271226-v1,checked,overview
+open,open,sum(remaining),seats,game 74,D-7,synthetic,section_replay.csv,src/export.py,5015.0,S271226-v1,checked,overview
+sell_through,sell through,paid/(capacity-comps),ratio,game 74,D-7,synthetic,section_replay.csv,src/export.py,0.667529,S271226-v1,checked,overview
+booked,booked,sum(net_sales),USD,game 74,D-7,synthetic,section_replay.csv,src/export.py,1077081.0,S271226-v1,checked,overview
+realized_price,realized price,net_sales/paid,USD,game 74,D-7,synthetic,section_replay.csv,src/export.py,106.970007,S271226-v1,checked,overview
+revenue_per_sellable,revenue per sellable,net_sales/(capacity-comps),USD,game 74,D-7,synthetic,section_replay.csv,src/export.py,71.405529,S271226-v1,checked,overview
+pace,pace,net change D-14 to D-7,seats,game 74,D-7,synthetic,section_replay.csv,src/export.py,703.0,S271226-v1,checked,overview
+forecast,forecast,sum(paid+gross*0.975),seats,game 74,D-7,forecast,section_replay.csv,src/export.py,13372.3,S271226-v1,checked,overview
+opportunity,opportunity,sum(selected base minus hold),USD,game 74,D-7,scenario,section_replay.csv,sql/verify.sql,28690.2825,S271226-v1,checked,overview
+paid,paid,sum(paid),seats,game 75,D-7,synthetic,section_replay.csv,src/export.py,6637.0,S271226-v1,checked,overview
+open,open,sum(remaining),seats,game 75,D-7,synthetic,section_replay.csv,src/export.py,8416.0,S271226-v1,checked,overview
+sell_through,sell through,paid/(capacity-comps),ratio,game 75,D-7,synthetic,section_replay.csv,src/export.py,0.440909,S271226-v1,checked,overview
+booked,booked,sum(net_sales),USD,game 75,D-7,synthetic,section_replay.csv,src/export.py,638252.0,S271226-v1,checked,overview
+realized_price,realized price,net_sales/paid,USD,game 75,D-7,synthetic,section_replay.csv,src/export.py,96.165738,S271226-v1,checked,overview
+revenue_per_sellable,revenue per sellable,net_sales/(capacity-comps),USD,game 75,D-7,synthetic,section_replay.csv,src/export.py,42.400319,S271226-v1,checked,overview
+pace,pace,net change D-14 to D-7,seats,game 75,D-7,synthetic,section_replay.csv,src/export.py,404.0,S271226-v1,checked,overview
+forecast,forecast,sum(paid+gross*0.975),seats,game 75,D-7,forecast,section_replay.csv,src/export.py,8747.875,S271226-v1,checked,overview
+opportunity,opportunity,sum(selected base minus hold),USD,game 75,D-7,scenario,section_replay.csv,sql/verify.sql,13912.425,S271226-v1,checked,overview
+paid,paid,sum(paid),seats,game 76,D-7,synthetic,section_replay.csv,src/export.py,11842.0,S271226-v1,checked,overview
+open,open,sum(remaining),seats,game 76,D-7,synthetic,section_replay.csv,src/export.py,3245.0,S271226-v1,checked,overview
+sell_through,sell through,paid/(capacity-comps),ratio,game 76,D-7,synthetic,section_replay.csv,src/export.py,0.784914,S271226-v1,checked,overview
+booked,booked,sum(net_sales),USD,game 76,D-7,synthetic,section_replay.csv,src/export.py,1120106.0,S271226-v1,checked,overview
+realized_price,realized price,net_sales/paid,USD,game 76,D-7,synthetic,section_replay.csv,src/export.py,94.58757,S271226-v1,checked,overview
+revenue_per_sellable,revenue per sellable,net_sales/(capacity-comps),USD,game 76,D-7,synthetic,section_replay.csv,src/export.py,74.243123,S271226-v1,checked,overview
+pace,pace,net change D-14 to D-7,seats,game 76,D-7,synthetic,section_replay.csv,src/export.py,863.0,S271226-v1,checked,overview
+forecast,forecast,sum(paid+gross*0.975),seats,game 76,D-7,forecast,section_replay.csv,src/export.py,14637.325,S271226-v1,checked,overview
+opportunity,opportunity,sum(selected base minus hold),USD,game 76,D-7,scenario,section_replay.csv,sql/verify.sql,11753.005,S271226-v1,checked,overview
+paid,paid,sum(paid),seats,game 77,D-7,synthetic,section_replay.csv,src/export.py,6863.0,S271226-v1,checked,overview
+open,open,sum(remaining),seats,game 77,D-7,synthetic,section_replay.csv,src/export.py,8282.0,S271226-v1,checked,overview
+sell_through,sell through,paid/(capacity-comps),ratio,game 77,D-7,synthetic,section_replay.csv,src/export.py,0.453153,S271226-v1,checked,overview
+booked,booked,sum(net_sales),USD,game 77,D-7,synthetic,section_replay.csv,src/export.py,658217.0,S271226-v1,checked,overview
+realized_price,realized price,net_sales/paid,USD,game 77,D-7,synthetic,section_replay.csv,src/export.py,95.908058,S271226-v1,checked,overview
+revenue_per_sellable,revenue per sellable,net_sales/(capacity-comps),USD,game 77,D-7,synthetic,section_replay.csv,src/export.py,43.46101,S271226-v1,checked,overview
+pace,pace,net change D-14 to D-7,seats,game 77,D-7,synthetic,section_replay.csv,src/export.py,406.0,S271226-v1,checked,overview
+forecast,forecast,sum(paid+gross*0.975),seats,game 77,D-7,forecast,section_replay.csv,src/export.py,9193.25,S271226-v1,checked,overview
+opportunity,opportunity,sum(selected base minus hold),USD,game 77,D-7,scenario,section_replay.csv,sql/verify.sql,16456.74,S271226-v1,checked,overview
+paid,paid,sum(paid),seats,game 78,D-7,synthetic,section_replay.csv,src/export.py,8540.0,S271226-v1,checked,overview
+open,open,sum(remaining),seats,game 78,D-7,synthetic,section_replay.csv,src/export.py,6532.0,S271226-v1,checked,overview
+sell_through,sell through,paid/(capacity-comps),ratio,game 78,D-7,synthetic,section_replay.csv,src/export.py,0.566614,S271226-v1,checked,overview
+booked,booked,sum(net_sales),USD,game 78,D-7,synthetic,section_replay.csv,src/export.py,811356.0,S271226-v1,checked,overview
+realized_price,realized price,net_sales/paid,USD,game 78,D-7,synthetic,section_replay.csv,src/export.py,95.006557,S271226-v1,checked,overview
+revenue_per_sellable,revenue per sellable,net_sales/(capacity-comps),USD,game 78,D-7,synthetic,section_replay.csv,src/export.py,53.832006,S271226-v1,checked,overview
+pace,pace,net change D-14 to D-7,seats,game 78,D-7,synthetic,section_replay.csv,src/export.py,557.0,S271226-v1,checked,overview
+forecast,forecast,sum(paid+gross*0.975),seats,game 78,D-7,forecast,section_replay.csv,src/export.py,11749.7,S271226-v1,checked,overview
+opportunity,opportunity,sum(selected base minus hold),USD,game 78,D-7,scenario,section_replay.csv,sql/verify.sql,24757.23,S271226-v1,checked,overview
+paid,paid,sum(paid),seats,game 79,D-7,synthetic,section_replay.csv,src/export.py,8547.0,S271226-v1,checked,overview
+open,open,sum(remaining),seats,game 79,D-7,synthetic,section_replay.csv,src/export.py,6517.0,S271226-v1,checked,overview
+sell_through,sell through,paid/(capacity-comps),ratio,game 79,D-7,synthetic,section_replay.csv,src/export.py,0.567379,S271226-v1,checked,overview
+booked,booked,sum(net_sales),USD,game 79,D-7,synthetic,section_replay.csv,src/export.py,814078.0,S271226-v1,checked,overview
+realized_price,realized price,net_sales/paid,USD,game 79,D-7,synthetic,section_replay.csv,src/export.py,95.247221,S271226-v1,checked,overview
+revenue_per_sellable,revenue per sellable,net_sales/(capacity-comps),USD,game 79,D-7,synthetic,section_replay.csv,src/export.py,54.04129,S271226-v1,checked,overview
+pace,pace,net change D-14 to D-7,seats,game 79,D-7,synthetic,section_replay.csv,src/export.py,550.0,S271226-v1,checked,overview
+forecast,forecast,sum(paid+gross*0.975),seats,game 79,D-7,forecast,section_replay.csv,src/export.py,11769.375,S271226-v1,checked,overview
+opportunity,opportunity,sum(selected base minus hold),USD,game 79,D-7,scenario,section_replay.csv,sql/verify.sql,24849.465,S271226-v1,checked,overview
+paid,paid,sum(paid),seats,game 80,D-7,synthetic,section_replay.csv,src/export.py,9950.0,S271226-v1,checked,overview
+open,open,sum(remaining),seats,game 80,D-7,synthetic,section_replay.csv,src/export.py,5093.0,S271226-v1,checked,overview
+sell_through,sell through,paid/(capacity-comps),ratio,game 80,D-7,synthetic,section_replay.csv,src/export.py,0.661437,S271226-v1,checked,overview
+booked,booked,sum(net_sales),USD,game 80,D-7,synthetic,section_replay.csv,src/export.py,940619.0,S271226-v1,checked,overview
+realized_price,realized price,net_sales/paid,USD,game 80,D-7,synthetic,section_replay.csv,src/export.py,94.534573,S271226-v1,checked,overview
+revenue_per_sellable,revenue per sellable,net_sales/(capacity-comps),USD,game 80,D-7,synthetic,section_replay.csv,src/export.py,62.528684,S271226-v1,checked,overview
+pace,pace,net change D-14 to D-7,seats,game 80,D-7,synthetic,section_replay.csv,src/export.py,712.0,S271226-v1,checked,overview
+forecast,forecast,sum(paid+gross*0.975),seats,game 80,D-7,forecast,section_replay.csv,src/export.py,13122.65,S271226-v1,checked,overview
+opportunity,opportunity,sum(selected base minus hold),USD,game 80,D-7,scenario,section_replay.csv,sql/verify.sql,24138.105,S271226-v1,checked,overview
+paid,paid,sum(paid),seats,game 81,D-7,synthetic,section_replay.csv,src/export.py,10965.0,S271226-v1,checked,overview
+open,open,sum(remaining),seats,game 81,D-7,synthetic,section_replay.csv,src/export.py,4114.0,S271226-v1,checked,overview
+sell_through,sell through,paid/(capacity-comps),ratio,game 81,D-7,synthetic,section_replay.csv,src/export.py,0.72717,S271226-v1,checked,overview
+booked,booked,sum(net_sales),USD,game 81,D-7,synthetic,section_replay.csv,src/export.py,1079322.0,S271226-v1,checked,overview
+realized_price,realized price,net_sales/paid,USD,game 81,D-7,synthetic,section_replay.csv,src/export.py,98.433379,S271226-v1,checked,overview
+revenue_per_sellable,revenue per sellable,net_sales/(capacity-comps),USD,game 81,D-7,synthetic,section_replay.csv,src/export.py,71.577823,S271226-v1,checked,overview
+pace,pace,net change D-14 to D-7,seats,game 81,D-7,synthetic,section_replay.csv,src/export.py,857.0,S271226-v1,checked,overview
+forecast,forecast,sum(paid+gross*0.975),seats,game 81,D-7,forecast,section_replay.csv,src/export.py,14029.425,S271226-v1,checked,overview
+opportunity,opportunity,sum(selected base minus hold),USD,game 81,D-7,scenario,section_replay.csv,sql/verify.sql,20512.08,S271226-v1,checked,overview
+paid,paid,sum(paid),seats,game 82,D-7,synthetic,section_replay.csv,src/export.py,10712.0,S271226-v1,checked,overview
+open,open,sum(remaining),seats,game 82,D-7,synthetic,section_replay.csv,src/export.py,4319.0,S271226-v1,checked,overview
+sell_through,sell through,paid/(capacity-comps),ratio,game 82,D-7,synthetic,section_replay.csv,src/export.py,0.712661,S271226-v1,checked,overview
+booked,booked,sum(net_sales),USD,game 82,D-7,synthetic,section_replay.csv,src/export.py,1055805.0,S271226-v1,checked,overview
+realized_price,realized price,net_sales/paid,USD,game 82,D-7,synthetic,section_replay.csv,src/export.py,98.562827,S271226-v1,checked,overview
+revenue_per_sellable,revenue per sellable,net_sales/(capacity-comps),USD,game 82,D-7,synthetic,section_replay.csv,src/export.py,70.241834,S271226-v1,checked,overview
+pace,pace,net change D-14 to D-7,seats,game 82,D-7,synthetic,section_replay.csv,src/export.py,741.0,S271226-v1,checked,overview
+forecast,forecast,sum(paid+gross*0.975),seats,game 82,D-7,forecast,section_replay.csv,src/export.py,13842.725,S271226-v1,checked,overview
+opportunity,opportunity,sum(selected base minus hold),USD,game 82,D-7,scenario,section_replay.csv,sql/verify.sql,21607.915,S271226-v1,checked,overview
+orders,Discount orders,capped rounded future orders,orders,game 55 section 102,D-7,scenario,scenarios.csv,sql/verify.sql,38,S271226-v1,checked,pricing
+extra_needed,Discount extra_needed,ceiling of dilution and spend divided by net price,orders,game 55 section 102,D-7,scenario,scenarios.csv,sql/verify.sql,4,S271226-v1,checked,pricing
+net,Discount net,gross orders * offer * .975 - spend,USD,game 55 section 102,D-7,scenario,scenarios.csv,sql/verify.sql,5752.03,S271226-v1,checked,pricing
+low,Discount low,future net minus hold,USD,game 55 section 102,D-7,scenario,scenarios.csv,sql/verify.sql,17.86,S271226-v1,checked,pricing
+base,Discount base,future net minus hold,USD,game 55 section 102,D-7,scenario,scenarios.csv,sql/verify.sql,323.23,S271226-v1,checked,pricing
+high,Discount high,future net minus hold,USD,game 55 section 102,D-7,scenario,scenarios.csv,sql/verify.sql,323.23,S271226-v1,checked,pricing
+orders,Hold orders,capped rounded future orders,orders,game 55 section 102,D-7,scenario,scenarios.csv,sql/verify.sql,32,S271226-v1,checked,pricing
+extra_needed,Hold extra_needed,ceiling of dilution and spend divided by net price,orders,game 55 section 102,D-7,scenario,scenarios.csv,sql/verify.sql,0,S271226-v1,checked,pricing
+net,Hold net,gross orders * offer * .975 - spend,USD,game 55 section 102,D-7,scenario,scenarios.csv,sql/verify.sql,5428.8,S271226-v1,checked,pricing
+low,Hold low,future net minus hold,USD,game 55 section 102,D-7,scenario,scenarios.csv,sql/verify.sql,0.0,S271226-v1,checked,pricing
+base,Hold base,future net minus hold,USD,game 55 section 102,D-7,scenario,scenarios.csv,sql/verify.sql,0.0,S271226-v1,checked,pricing
+high,Hold high,future net minus hold,USD,game 55 section 102,D-7,scenario,scenarios.csv,sql/verify.sql,0.0,S271226-v1,checked,pricing
+orders,Promote orders,capped rounded future orders,orders,game 55 section 102,D-7,scenario,scenarios.csv,sql/verify.sql,34,S271226-v1,checked,pricing
+extra_needed,Promote extra_needed,ceiling of dilution and spend divided by net price,orders,game 55 section 102,D-7,scenario,scenarios.csv,sql/verify.sql,2,S271226-v1,checked,pricing
+net,Promote net,gross orders * offer * .975 - spend,USD,game 55 section 102,D-7,scenario,scenarios.csv,sql/verify.sql,5588.1,S271226-v1,checked,pricing
+low,Promote low,future net minus hold,USD,game 55 section 102,D-7,scenario,scenarios.csv,sql/verify.sql,-10.35,S271226-v1,checked,pricing
+base,Promote base,future net minus hold,USD,game 55 section 102,D-7,scenario,scenarios.csv,sql/verify.sql,159.3,S271226-v1,checked,pricing
+high,Promote high,future net minus hold,USD,game 55 section 102,D-7,scenario,scenarios.csv,sql/verify.sql,328.95,S271226-v1,checked,pricing
+orders,Discount orders,capped rounded future orders,orders,game 74 section 211,D-7,scenario,scenarios.csv,sql/verify.sql,265,S271226-v1,checked,pricing
+extra_needed,Discount extra_needed,ceiling of dilution and spend divided by net price,orders,game 74 section 211,D-7,scenario,scenarios.csv,sql/verify.sql,25,S271226-v1,checked,pricing
+net,Discount net,gross orders * offer * .975 - spend,USD,game 74 section 211,D-7,scenario,scenarios.csv,sql/verify.sql,18320.4625,S271226-v1,checked,pricing
+low,Discount low,future net minus hold,USD,game 74 section 211,D-7,scenario,scenarios.csv,sql/verify.sql,188.7775,S271226-v1,checked,pricing
+base,Discount base,future net minus hold,USD,game 74 section 211,D-7,scenario,scenarios.csv,sql/verify.sql,1991.1625,S271226-v1,checked,pricing
+high,Discount high,future net minus hold,USD,game 74 section 211,D-7,scenario,scenarios.csv,sql/verify.sql,3862.87,S271226-v1,checked,pricing
+orders,Hold orders,capped rounded future orders,orders,game 74 section 211,D-7,scenario,scenarios.csv,sql/verify.sql,212,S271226-v1,checked,pricing
+extra_needed,Hold extra_needed,ceiling of dilution and spend divided by net price,orders,game 74 section 211,D-7,scenario,scenarios.csv,sql/verify.sql,0,S271226-v1,checked,pricing
+net,Hold net,gross orders * offer * .975 - spend,USD,game 74 section 211,D-7,scenario,scenarios.csv,sql/verify.sql,16329.3,S271226-v1,checked,pricing
+low,Hold low,future net minus hold,USD,game 74 section 211,D-7,scenario,scenarios.csv,sql/verify.sql,0.0,S271226-v1,checked,pricing
+base,Hold base,future net minus hold,USD,game 74 section 211,D-7,scenario,scenarios.csv,sql/verify.sql,0.0,S271226-v1,checked,pricing
+high,Hold high,future net minus hold,USD,game 74 section 211,D-7,scenario,scenarios.csv,sql/verify.sql,0.0,S271226-v1,checked,pricing
+orders,Promote orders,capped rounded future orders,orders,game 74 section 211,D-7,scenario,scenarios.csv,sql/verify.sql,227,S271226-v1,checked,pricing
+extra_needed,Promote extra_needed,ceiling of dilution and spend divided by net price,orders,game 74 section 211,D-7,scenario,scenarios.csv,sql/verify.sql,3,S271226-v1,checked,pricing
+net,Promote net,gross orders * offer * .975 - spend,USD,game 74 section 211,D-7,scenario,scenarios.csv,sql/verify.sql,17304.675,S271226-v1,checked,pricing
+low,Promote low,future net minus hold,USD,game 74 section 211,D-7,scenario,scenarios.csv,sql/verify.sql,359.175,S271226-v1,checked,pricing
+base,Promote base,future net minus hold,USD,game 74 section 211,D-7,scenario,scenarios.csv,sql/verify.sql,975.375,S271226-v1,checked,pricing
+high,Promote high,future net minus hold,USD,game 74 section 211,D-7,scenario,scenarios.csv,sql/verify.sql,1514.55,S271226-v1,checked,pricing

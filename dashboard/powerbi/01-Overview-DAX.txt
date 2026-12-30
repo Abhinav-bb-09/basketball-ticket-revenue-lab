@@ -1,0 +1,19 @@
+DEFINE
+    MEASURE 'Seats'[Section Rows] = COUNTROWS('Seats')
+    MEASURE 'Seats'[Games] = DISTINCTCOUNT('Seats'[GameID])
+    MEASURE 'Seats'[Booked Revenue] = SUM('Seats'[BookedUSD])
+    MEASURE 'Seats'[Paid Tickets] = SUM('Seats'[Paid])
+    MEASURE 'Seats'[Sellable Seats] = SUM('Seats'[Capacity]) - SUM('Seats'[Comps])
+    MEASURE 'Seats'[Paid Sell Through] = DIVIDE([Paid Tickets], [Sellable Seats])
+    MEASURE 'Seats'[Open Seats] = SUM('Seats'[OpenSeats])
+    MEASURE 'Seats'[Inventory Check] = [Sellable Seats] - [Paid Tickets] - [Open Seats]
+    MEASURE 'Seats'[Projected Gain] = SUM('Seats'[BaseGain])
+    MEASURE 'Seats'[Weekly Pace] = SUM('Seats'[Last7NetSales])
+    MEASURE 'Seats'[Default Action] = SELECTEDVALUE('Seats'[BaseAction], "Multiple actions")
+EVALUATE
+    CALCULATETABLE(
+        ROW("Games", [Games], "Rows", [Section Rows], "Booked", [Booked Revenue],
+            "Paid", [Paid Tickets], "Sellable", [Sellable Seats], "Sell through", [Paid Sell Through],
+            "Open", [Open Seats], "Gain", [Projected Gain], "Check", [Inventory Check]),
+        'Seats'[GameID] = 74
+    )

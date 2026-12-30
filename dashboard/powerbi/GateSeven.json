@@ -1,0 +1,19 @@
+{
+  "name": "Gate Seven",
+  "dataColors": [
+    "#00776B",
+    "#163A51",
+    "#E8A23B",
+    "#587C91",
+    "#80C9BC",
+    "#AF443D",
+    "#675897",
+    "#34515E"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#102F41",
+  "tableAccent": "#00776B",
+  "good": "#00776B",
+  "neutral": "#E8A23B",
+  "bad": "#AF443D"
+}

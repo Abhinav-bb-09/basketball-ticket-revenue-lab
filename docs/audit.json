@@ -1,0 +1,30 @@
+{
+  "tickets": 1032649,
+  "refunds": 17991,
+  "scans": 933789,
+  "attendees": 928215,
+  "dup_scans": 5574,
+  "snapshots": 13776,
+  "sections": 1968,
+  "net": 94068291,
+  "final_paid": 990885,
+  "forecasts": {
+    "validation": {
+      "train_games": 41,
+      "last_training": "2025-04-11",
+      "first_cutoff": "2025-10-15",
+      "games": 13,
+      "curve": 37.57924679487179,
+      "forest": 22.484935897435896
+    },
+    "test": {
+      "train_games": 54,
+      "last_training": "2025-12-17",
+      "first_cutoff": "2025-12-19",
+      "games": 28,
+      "curve": 43.738913690476195,
+      "forest": 21.180691964285714
+    },
+    "choice": "forest"
+  }
+}
